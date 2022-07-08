@@ -115,7 +115,7 @@ class CalendarWebTest {
     }
 
     private static Registration getRegistration(int fromDay, int fromHour, int toDay, int toHour) {
-        return new Registration(1, getLocalDateTime(fromDay, fromHour), getLocalDateTime(toDay, toHour), "user", "title", "text");
+        return new Registration(1L, getLocalDateTime(fromDay, fromHour), getLocalDateTime(toDay, toHour), "user", "title", "text");
     }
 
     private static Instant getLocalDateTime(int dayOfMonth, int hour) {

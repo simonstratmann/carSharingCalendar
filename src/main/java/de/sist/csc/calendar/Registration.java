@@ -21,7 +21,7 @@ public class Registration {
 
     @Id
     @GeneratedValue
-    private long id;
+    private Long id;
     private Instant start;
     @Column(name = "endtimestamp")
     private Instant end;

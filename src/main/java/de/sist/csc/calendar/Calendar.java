@@ -13,6 +13,7 @@ import java.util.Optional;
 @Component
 public class Calendar {
 
+    public static final int AGE_OFFSET = 500;
     @Autowired
     private RegistrationRepository repo;
 
@@ -22,14 +23,14 @@ public class Calendar {
     }
 
     public synchronized List<Registration> getRegistrationsStartEndBetween(Integer daysOffsetStartAfter, Integer daysOffsetEndBefore) {
-        final Instant startAfter = Instant.now().minus(daysOffsetStartAfter == null ? 100 : daysOffsetStartAfter, ChronoUnit.DAYS);
-        final Instant endBefore = Instant.now().plus(daysOffsetEndBefore == null ? 100 : daysOffsetEndBefore, ChronoUnit.DAYS);
+        final Instant startAfter = Instant.now().minus(daysOffsetStartAfter == null ? AGE_OFFSET : daysOffsetStartAfter, ChronoUnit.DAYS);
+        final Instant endBefore = Instant.now().plus(daysOffsetEndBefore == null ? AGE_OFFSET : daysOffsetEndBefore, ChronoUnit.DAYS);
         return repo.findAllByStartAfterAndEndBefore(startAfter, endBefore);
     }
 
     public synchronized void addRegistration(Registration registration) {
-        log.info("Adding registration {} ", registration);
-        repo.save(registration);
+        final Registration addedRegistration = repo.save(registration);
+        log.info("Added registration {} ", addedRegistration);
     }
 
     public synchronized boolean deleteRegistration(long id) {

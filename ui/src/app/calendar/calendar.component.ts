@@ -1,9 +1,9 @@
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, Pipe, PipeTransform, TemplateRef, ViewChild,} from '@angular/core';
-import {endOfDay, isSameDay, isSameMonth, startOfDay,} from 'date-fns';
-import {HttpClient, HttpParams} from '@angular/common/http';
-import {Subject} from 'rxjs';
-import {NgbDate, NgbModal, NgbModalRef} from '@ng-bootstrap/ng-bootstrap';
-import {CalendarEvent, CalendarEventAction, CalendarMonthViewDay, CalendarView} from 'angular-calendar';
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, Pipe, PipeTransform, TemplateRef, ViewChild} from "@angular/core";
+import {endOfDay, isSameDay, isSameMonth, startOfDay} from "date-fns";
+import {HttpClient, HttpParams} from "@angular/common/http";
+import {Subject} from "rxjs";
+import {NgbDate, NgbModal, NgbModalRef} from "@ng-bootstrap/ng-bootstrap";
+import {CalendarEvent, CalendarEventAction, CalendarMonthViewDay, CalendarView} from "angular-calendar";
 import {ConflictCheckResponse, Registration} from "@shared/carSharingCalendar";
 import {NGXLogger} from "ngx-logger";
 import {DatePipe, registerLocaleData} from "@angular/common";
@@ -14,20 +14,20 @@ import {CookieService} from "ngx-cookie-service";
 
 const colors: any = {
   red: {
-    primary: '#ad2121',
-    secondary: '#FAE3E3',
+    primary: "#ad2121",
+    secondary: "#FAE3E3",
   },
   blue: {
-    primary: '#1e90ff',
-    secondary: '#D1E8FF',
+    primary: "#1e90ff",
+    secondary: "#D1E8FF",
   },
   yellow: {
-    primary: '#e3bc08',
-    secondary: '#FDF1BA',
+    primary: "#e3bc08",
+    secondary: "#FDF1BA",
   },
   black: {
-    primary: '#cccccc',
-    secondary: '#ffffff',
+    primary: "#cccccc",
+    secondary: "#ffffff",
   },
 };
 
@@ -38,7 +38,7 @@ interface Style {
 }
 
 
-function userToColor(user: String) {
+function userToColor(user: string): { primary: string, secondary: string } {
   if (user === "Hilde") {
     return colors.blue;
   } else if (user === "Kuni") {
@@ -52,7 +52,7 @@ function userToColor(user: String) {
 
 
 @Component({
-  selector: 'mwl-demo-component',
+  selector: "mwl-demo-component",
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: [
     `
@@ -87,20 +87,25 @@ function userToColor(user: String) {
       }
     `,
   ],
-  templateUrl: 'template.html',
+  templateUrl: "template.html",
 
 })
 
-export class CscComponent {
-  @ViewChild('eventModalContent', {static: false}) eventModalContent: TemplateRef<any>;
-  @ViewChild('newRegistrationModalContent', {static: false}) modalContent: TemplateRef<any>;
+export class CscComponent implements OnInit {
+
+  constructor(private modalService: NgbModal, private http: HttpClient, private logger: NGXLogger, private changeDetection: ChangeDetectorRef, private toastService: ToastService, private cookieService: CookieService) {
+    registerLocaleData(localeDe, "de-DE", localeDeExtra);
+  }
+
+  @ViewChild("eventModalContent", {static: false}) eventModalContent: TemplateRef<any>;
+  @ViewChild("newRegistrationModalContent", {static: false}) modalContent: TemplateRef<any>;
 
   view: CalendarView = CalendarView.Month;
 
   CalendarView = CalendarView;
 
   events: CalendarEvent<{ event: Registration, style: Style }>[];
-  loaded: boolean = false;
+  loaded = false;
 
   viewDate: Date = new Date();
 
@@ -112,24 +117,38 @@ export class CscComponent {
   private newReservationModal: NgbModalRef;
   private reservationDetailModal: NgbModalRef;
   public conflicCheckResponse: ConflictCheckResponse = {shiftedRegistrations: [], blockedRegistrations: [], unchangedRegistrations: [], blockingRegistrations: [], shiftCausingRegistrations: []};
-  conflictCheckResponseShown: boolean = false;
+  conflictCheckResponseShown = false;
   registration: Registration = {};
   submittedRegistration: Registration = {};
-  repetitions: number = 1;
-  submittedRepetitions: number = 1;
+  repetitions = 1;
+  submittedRepetitions = 1;
 
   actions: CalendarEventAction[] = [
     {
-      label: '<i class="fas fa-fw fa-pencil-alt"></i>',
-      a11yLabel: 'Edit',
+      label: "<i class=\"fas fa-fw fa-pencil-alt\"></i>",
+      a11yLabel: "Edit",
       onClick: ({event}: { event: CalendarEvent }): void => {
         this.logger.info("Clicked " + event);
         console.log("Clicked " + event)
-        this.handleEvent('Edited ', event);
+        this.handleEvent("Edited ", event);
       },
 
     },
   ];
+
+  refresh = new Subject<void>();
+
+
+  activeDayIsOpen = false;
+
+// Date range / time selection
+
+  hoveredDate: NgbDate | null = null;
+  timeFrom = {hour: 12, minute: 0};
+  timeTo = {hour: 12, minute: 0};
+
+  fromDate: NgbDate;
+  toDate: NgbDate | null = null;
 
   ngOnInit(): void {
     this.fetchEvents();
@@ -137,16 +156,7 @@ export class CscComponent {
 
   handleEvent(action: string, event: CalendarEvent): void {
     this.eventInfoModalData = {event, action};
-    this.reservationDetailModal = this.modalService.open(this.eventModalContent, {size: 'lg'});
-  }
-
-  refresh = new Subject<void>();
-
-
-  activeDayIsOpen: boolean = false;
-
-  constructor(private modalService: NgbModal, private http: HttpClient, private logger: NGXLogger, private changeDetection: ChangeDetectorRef, private toastService: ToastService, private cookieService: CookieService) {
-    registerLocaleData(localeDe, 'de-DE', localeDeExtra);
+    this.reservationDetailModal = this.modalService.open(this.eventModalContent, {size: "lg"});
   }
 
 
@@ -161,8 +171,8 @@ export class CscComponent {
   fetchEvents(): void {
     this.logger.info("Loading registrations")
     this.http
-      // Lade alle Registrierungen, die älter als 30 Tage sind
-      .get('/api/registrations/?daysOffsetStartAfter=' + 30)
+      // Lade alle Registrierungen, die nicht älter als 30 Tage sind
+      .get("/api/registrations/?daysOffsetStartAfter=" + 30)
       .subscribe((events: Registration[]) => {
         this.logger.info("Received ", events.length, " registration entries")
         this.events = [];
@@ -178,22 +188,26 @@ export class CscComponent {
                 backgroundColor: "",
                 description: ""
               },
-              event: event,
+              event,
 
             }
           });
         });
         this.events.sort((a, b) => {
           console.log(a, b);
-          if (a.end < b.start)
+          if (a.end < b.start) {
             return -1;
-          if (a.start > b.end)
+          }
+          if (a.start > b.end) {
             return 1;
+          }
 
-          if (a.start < b.start)
+          if (a.start < b.start) {
             return -1;
-          if (b.start > a.end)
+          }
+          if (b.start > a.end) {
             return 1;
+          }
 
           return 0;
         });
@@ -205,11 +219,11 @@ export class CscComponent {
   }
 
 
-  setView(view: CalendarView) {
+  setView(view: CalendarView): void {
     this.view = view;
   }
 
-  closeOpenMonthViewDay() {
+  closeOpenMonthViewDay(): void {
     this.activeDayIsOpen = false;
   }
 
@@ -236,43 +250,43 @@ export class CscComponent {
     this.timeFrom.minute = this.registration.start.getMinutes();
     this.timeTo.hour = this.registration.end.getHours();
     this.timeTo.minute = this.registration.end.getMinutes();
-    this.newReservationModal = this.modalService.open(this.modalContent, {size: 'lg'});
+    this.newReservationModal = this.modalService.open(this.modalContent, {size: "lg"});
   }
 
-  deleteRegistration(id: number) {
+  deleteRegistration(id: number): void {
     if (!confirm("Wirklich die Reservierung löschen?")) {
       return;
     }
-    this.http.delete('/api/registrations/' + id).subscribe(response => {
+    this.http.delete("/api/registrations/" + id).subscribe(response => {
       this.logger.info("Reservation deleted: ", response);
       this.fetchEvents();
       this.reservationDetailModal.close();
-      this.toastService.show('Reservierung gelöscht', {classname: 'bg-success text-light'});
+      this.toastService.show("Reservierung gelöscht", {classname: "bg-success text-light"});
     }, response => {
-      this.toastService.show(response, {classname: 'bg-danger text-light'});
+      this.toastService.show(response, {classname: "bg-danger text-light"});
     });
   }
 
-  addRegistration(registration: Registration, doFinish: boolean) {
+  addRegistration(registration: Registration, doFinish: boolean): void {
     this.logger.info("Adding new registration: ", registration);
-    this.cookieService.set("username", registration.username);
-    this.http.post('/api/registrations', registration).subscribe(response => {
+    this.cookieService.set("username", registration.username, 300);
+    this.http.post("/api/registrations", registration).subscribe(response => {
       this.logger.info(response);
-      this.toastService.show('Reservierung hinzugefügt', {classname: 'bg-success text-light'});
+      this.toastService.show("Reservierung hinzugefügt", {classname: "bg-success text-light"});
       if (doFinish) {
         this.newReservationModal.close();
         this.fetchEvents();
       }
 
     }, response => {
-      this.toastService.show(response, {classname: 'bg-danger text-light'});
+      this.toastService.show(response, {classname: "bg-danger text-light"});
     })
   }
 
 
-  submit() {
+  submit(): void {
     console.log("submit " + this.repetitions);
-    if (this.submittedRegistration === this.registration && this.submittedRepetitions == this.repetitions && this.conflicCheckResponse.shiftedRegistrations.length > 0 || this.conflicCheckResponse.unchangedRegistrations.length > 0) {
+    if (this.submittedRegistration === this.registration && this.submittedRepetitions === this.repetitions && this.conflicCheckResponse.shiftedRegistrations.length > 0 || this.conflicCheckResponse.unchangedRegistrations.length > 0) {
       let registrationsToAdd = this.conflicCheckResponse.shiftedRegistrations.concat(this.conflicCheckResponse.unchangedRegistrations);
       this.logger.info("Conflict check was already executed with shifted or unchanged registrations. Adding ", registrationsToAdd.length);
       this.addRegistrationsAndCloseDialog(registrationsToAdd);
@@ -282,7 +296,7 @@ export class CscComponent {
     this.submittedRegistration = this.registration;
     this.onTimeChange();
     this.logger.info("Checking for conflicts with entry ", this.registration);
-    this.http.post('/api/registrations/conflictCheck', this.registration, {params: new HttpParams().set("repetitions", this.repetitions)})
+    this.http.post("/api/registrations/conflictCheck", this.registration, {params: new HttpParams().set("repetitions", this.repetitions)})
       .subscribe((response: ConflictCheckResponse) => {
         this.logger.info("Conflict check response: ", response);
         this.conflicCheckResponse = response;
@@ -293,38 +307,29 @@ export class CscComponent {
         } else {
           this.logger.info("Registrations shifted or blocked - not closing new registration modal as this is the first time the user submitted the request");
           this.conflictCheckResponseShown = true;
-          if (response.shiftedRegistrations.length === 1 && this.repetitions == 1) {
+          if (response.shiftedRegistrations.length === 1 && this.repetitions === 1) {
             this.logger.info("Simple registration without repetitions shifted - updating the shown data")
             this.registration = response.shiftedRegistrations[0];
           }
         }
       }, response => {
-        this.toastService.show(response, {classname: 'bg-danger text-light'});
+        this.toastService.show(response, {classname: "bg-danger text-light"});
       });
 
   }
 
-  private addRegistrationsAndCloseDialog(registrationsToAdd: Registration[]) {
+  private addRegistrationsAndCloseDialog(registrationsToAdd: Registration[]): void {
     registrationsToAdd.forEach((registration: Registration) => {
-      this.addRegistration(registration, registration == registrationsToAdd[registrationsToAdd.length - 1])
+      this.addRegistration(registration, registration === registrationsToAdd[registrationsToAdd.length - 1])
     });
   }
 
-// Date range / time selection
 
-  hoveredDate: NgbDate | null = null;
-  timeFrom = {hour: 12, minute: 0};
-  timeTo = {hour: 12, minute: 0};
-
-  fromDate: NgbDate;
-  toDate: NgbDate | null = null;
-
-
-  private ngDateToReservation(date: NgbDate, otherDate: Date = null) {
+  private ngDateToReservation(date: NgbDate, otherDate: Date = null): Date {
     return new Date(date.year, date.month - 1, date.day, otherDate == null ? 0 : otherDate.getHours(), 0);
   }
 
-  onTimeChange() {
+  onTimeChange(): void {
     console.log(this.timeFrom.hour);
     this.registration.start = new Date(this.registration.start);
     this.registration.start.setHours(this.timeFrom.hour);
@@ -334,7 +339,7 @@ export class CscComponent {
     this.registration.end.setMinutes(this.timeTo.minute);
   }
 
-  onDateSelection(date: NgbDate) {
+  onDateSelection(date: NgbDate): void {
     if (!this.fromDate && !this.toDate) {
       this.fromDate = date;
       this.registration.start = this.ngDateToReservation(this.fromDate, this.registration.start);
@@ -349,28 +354,28 @@ export class CscComponent {
     }
   }
 
-  isHovered(date: NgbDate) {
+  isHovered(date: NgbDate): boolean {
     return this.fromDate && !this.toDate && this.hoveredDate && date.after(this.fromDate) && date.before(this.hoveredDate);
   }
 
-  isInside(date: NgbDate) {
+  isInside(date: NgbDate): boolean {
     return this.toDate && date.after(this.fromDate) && date.before(this.toDate);
   }
 
-  isRange(date: NgbDate) {
+  isRange(date: NgbDate): boolean {
     return date.equals(this.fromDate) || (this.toDate && date.equals(this.toDate)) || this.isInside(date) || this.isHovered(date);
   }
 
 
 }
 
-@Pipe({name: 'formatDayRegistration'})
+@Pipe({name: "formatDayRegistration"})
 export class FormatDayRegistrationPipe implements PipeTransform {
 
   constructor(private datepipe: DatePipe) {
   }
 
-  transform(event: CalendarEvent, day: CalendarMonthViewDay) {
+  transform(event: CalendarEvent, day: CalendarMonthViewDay): string {
     let fullDesc = event.meta.event.username;
     let timeDesc = "";
     if (event.start < day.date && event.end > endOfDay(day.date)) {
@@ -392,20 +397,20 @@ export class FormatDayRegistrationPipe implements PipeTransform {
   }
 }
 
-@Pipe({name: 'dayColor'})
+@Pipe({name: "dayColor"})
 export class DayColorPipe implements PipeTransform {
 
   constructor() {
   }
 
-  transform(day: CalendarMonthViewDay) {
+  transform(day: CalendarMonthViewDay): string {
     let bgColor;
     if (day.events.length !== 1) {
-      bgColor = '#ffffff';
+      bgColor = "#ffffff";
     } else if (day.events[0].start < day.date && day.events[0].end > endOfDay(day.date)) {
       bgColor = userToColor(day.events[0].meta.event.user).primary;
     } else {
-      bgColor = '#ffffff';
+      bgColor = "#ffffff";
     }
     return bgColor;
   }
