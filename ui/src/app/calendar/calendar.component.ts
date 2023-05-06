@@ -2,7 +2,10 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  EventEmitter,
+  Input,
   OnInit,
+  Output,
   Pipe,
   PipeTransform,
   TemplateRef,
@@ -125,9 +128,16 @@ export class CscComponent implements OnInit {
 
   private newReservationModal: NgbModalRef;
   private reservationDetailModal: NgbModalRef;
-  public conflicCheckResponse: ConflictCheckResponse = {shiftedRegistrations: [], blockedRegistrations: [], unchangedRegistrations: [], blockingRegistrations: [], shiftCausingRegistrations: []};
+  public conflicCheckResponse: ConflictCheckResponse = {
+    shiftedRegistrations: [],
+    blockedRegistrations: [],
+    unchangedRegistrations: [],
+    blockingRegistrations: [],
+    shiftCausingRegistrations: []
+  };
   conflictCheckResponseShown = false;
-  registration: Registration = {};
+  @Input() registration: Registration = {};
+  @Output() registrationChange = new EventEmitter<Registration>();
   submittedRegistration: Registration = {};
   repetitions = 1;
   submittedRepetitions = 1;
@@ -155,6 +165,7 @@ export class CscComponent implements OnInit {
   hoveredDate: NgbDate | null = null;
   timeFrom = {hour: 12, minute: 0};
   timeTo = {hour: 12, minute: 0};
+  range = {start: new Date(), end: new Date()};
 
   fromDate: NgbDate;
   toDate: NgbDate | null = null;
@@ -237,24 +248,59 @@ export class CscComponent implements OnInit {
   }
 
 
-  openNewRegistrationDialog(): void {
-    this.registration = {};
+  openRegistrationDialog(registration: Registration = null): void {
+    if (registration === null) {
+      this.registration = {};
+      this.registration.username = this.cookieService.get("username");
+      this.registration.start = new Date();
+      this.registration.start.setMinutes(0);
+      this.registration.start.setSeconds(0);
+      this.registration.start.setHours(this.registration.start.getHours() + 1);
+      this.registration.end = new Date();
+      this.registration.end.setMinutes(0);
+      this.registration.end.setSeconds(0);
+      this.registration.end.setHours(this.registration.end.getHours() + 2);
+      this.range.start = new Date();
+      this.range.end = new Date();
+      this.fromDate = NgbDate.from({
+        year: new Date().getFullYear(),
+        month: new Date().getMonth(),
+        day: new Date().getDay()
+      });
+      this.toDate = NgbDate.from({
+        year: new Date().getFullYear(),
+        month: new Date().getMonth(),
+        day: new Date().getDay()
+      });
+    } else {
+      // this.registration = registration;
+      Object.assign(this.registration, registration);
+      this.fromDate = NgbDate.from({
+        year: registration.start.getFullYear(),
+        month: registration.start.getMonth(),
+        day: registration.start.getDay()
+      });
+      this.toDate = NgbDate.from({
+        year: registration.end.getFullYear(),
+        month: registration.end.getMonth(),
+        day: registration.end.getDay()
+      });
+      this.range.start = registration.start;
+      this.range.end = registration.end;
+    }
+
+
     this.submittedRegistration = {};
-    this.conflicCheckResponse = {shiftedRegistrations: [], blockedRegistrations: [], unchangedRegistrations: [], blockingRegistrations: [], shiftCausingRegistrations: []};
+    this.conflicCheckResponse = {
+      shiftedRegistrations: [],
+      blockedRegistrations: [],
+      unchangedRegistrations: [],
+      blockingRegistrations: [],
+      shiftCausingRegistrations: []
+    };
     this.repetitions = 1;
     this.submittedRepetitions = 1;
     this.conflictCheckResponseShown = false;
-    this.fromDate = NgbDate.from({year: new Date().getFullYear(), month: new Date().getMonth(), day: new Date().getDay()});
-    this.toDate = NgbDate.from({year: new Date().getFullYear(), month: new Date().getMonth(), day: new Date().getDay()});
-    this.registration.username = this.cookieService.get("username");
-    this.registration.start = new Date();
-    this.registration.start.setMinutes(0);
-    this.registration.start.setSeconds(0);
-    this.registration.start.setHours(this.registration.start.getHours() + 1);
-    this.registration.end = new Date();
-    this.registration.end.setMinutes(0);
-    this.registration.end.setSeconds(0);
-    this.registration.end.setHours(this.registration.end.getHours() + 2);
     this.timeFrom.hour = this.registration.start.getHours();
     this.timeFrom.minute = this.registration.start.getMinutes();
     this.timeTo.hour = this.registration.end.getHours();
@@ -319,6 +365,7 @@ export class CscComponent implements OnInit {
           if (response.shiftedRegistrations.length === 1 && this.repetitions === 1) {
             this.logger.info("Simple registration without repetitions shifted - updating the shown data")
             this.registration = response.shiftedRegistrations[0];
+            this.updateRange();
           }
         }
       }, response => {
@@ -340,27 +387,35 @@ export class CscComponent implements OnInit {
 
   onTimeChange(): void {
     console.log(this.timeFrom.hour);
-    this.registration.start = new Date(this.registration.start);
+    if (this.range.start instanceof Date) {
+      Object.assign(this.registration.start, this.range.start);
+    } else {
+      // @ts-ignore
+      this.registration.start.setFullYear(this.range.start.year(), this.range.start.month(), this.range.start.date())
+    }
     this.registration.start.setHours(this.timeFrom.hour);
     this.registration.start.setMinutes(this.timeFrom.minute);
-    this.registration.end = new Date(this.registration.end);
+    if (this.range.end instanceof Date) {
+      Object.assign(this.registration.end, this.range.end);
+    } else {
+      // @ts-ignore
+      this.registration.end.setFullYear(this.range.end.year(), this.range.end.month(), this.range.end.date())
+    }
     this.registration.end.setHours(this.timeTo.hour);
     this.registration.end.setMinutes(this.timeTo.minute);
+    console.log("Registration start: " + this.registration.start)
+    console.log("Registration end: " + this.registration.end)
+    this.registrationChange.emit(this.registration);
   }
 
-  onDateSelection(date: NgbDate): void {
-    if (!this.fromDate && !this.toDate) {
-      this.fromDate = date;
-      this.registration.start = this.ngDateToReservation(this.fromDate, this.registration.start);
-    } else if (this.fromDate && !this.toDate && date.after(this.fromDate)) {
-      this.toDate = date;
-      this.registration.end = this.ngDateToReservation(this.toDate, this.registration.end);
-    } else {
-      this.toDate = null;
-      this.fromDate = date;
-      this.registration.start = this.ngDateToReservation(this.fromDate, this.registration.start);
-      this.registration.end = this.ngDateToReservation(this.fromDate, this.registration.end);
-    }
+  updateRange(): void {
+    // @ts-ignore
+    this.range.start.year(this.registration.start.getFullYear());
+    // @ts-ignore
+    this.range.start.month(this.registration.start.getMonth());
+    // @ts-ignore
+    this.range.start.date(this.registration.start.getDate());
+    this.range.end = this.registration.end;
   }
 
   isHovered(date: NgbDate): boolean {
