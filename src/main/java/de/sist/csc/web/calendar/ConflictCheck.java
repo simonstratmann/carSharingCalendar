@@ -30,6 +30,7 @@ public class ConflictCheck {
             log.debug("Trying to shift registration to avoid conflicts");
             Registration shifted = tryShift(registration);
             if (!shifted.equals(registration)) {
+                log.info("Shifted registration from {} to {}", registration, shifted);
                 return ConflictCheckResponse.shifted(shifted, conflicts);
             }
             return ConflictCheckResponse.conflict(registration, conflicts);

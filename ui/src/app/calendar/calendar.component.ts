@@ -23,6 +23,13 @@ import localeDe from "@angular/common/locales/de";
 import localeDeExtra from "@angular/common/locales/extra/de";
 import {ToastService} from "@app/toast/toast-service";
 import {CookieService} from "ngx-cookie-service";
+import dayjs from "dayjs";
+import timezone from "dayjs/plugin/timezone";
+import utc from "dayjs/plugin/utc";
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+dayjs.tz.setDefault("Europe/Berlin");
 
 const colors: any = {
   red: {
@@ -163,9 +170,8 @@ export class CscComponent implements OnInit {
 // Date range / time selection
 
   hoveredDate: NgbDate | null = null;
-  timeFrom = {hour: 12, minute: 0};
-  timeTo = {hour: 12, minute: 0};
-  range = {start: new Date(), end: new Date()};
+  range = {start: dayjs(), end: dayjs()};
+  @Output() rangeChange = new EventEmitter();
 
   fromDate: NgbDate;
   toDate: NgbDate | null = null;
@@ -260,35 +266,14 @@ export class CscComponent implements OnInit {
       this.registration.end.setMinutes(0);
       this.registration.end.setSeconds(0);
       this.registration.end.setHours(this.registration.end.getHours() + 2);
-      this.range.start = new Date();
-      this.range.end = new Date();
-      this.fromDate = NgbDate.from({
-        year: new Date().getFullYear(),
-        month: new Date().getMonth(),
-        day: new Date().getDay()
-      });
-      this.toDate = NgbDate.from({
-        year: new Date().getFullYear(),
-        month: new Date().getMonth(),
-        day: new Date().getDay()
-      });
+      this.range.start = dayjs();
+      this.range.end = dayjs();
     } else {
       // this.registration = registration;
       Object.assign(this.registration, registration);
-      this.fromDate = NgbDate.from({
-        year: registration.start.getFullYear(),
-        month: registration.start.getMonth(),
-        day: registration.start.getDay()
-      });
-      this.toDate = NgbDate.from({
-        year: registration.end.getFullYear(),
-        month: registration.end.getMonth(),
-        day: registration.end.getDay()
-      });
-      this.range.start = registration.start;
-      this.range.end = registration.end;
+      this.range.start = dayjs.tz(registration.start, "Europe/Berlin").utc();
+      this.range.end = dayjs(registration.end);
     }
-
 
     this.submittedRegistration = {};
     this.conflicCheckResponse = {
@@ -301,10 +286,6 @@ export class CscComponent implements OnInit {
     this.repetitions = 1;
     this.submittedRepetitions = 1;
     this.conflictCheckResponseShown = false;
-    this.timeFrom.hour = this.registration.start.getHours();
-    this.timeFrom.minute = this.registration.start.getMinutes();
-    this.timeTo.hour = this.registration.end.getHours();
-    this.timeTo.minute = this.registration.end.getMinutes();
     this.newReservationModal = this.modalService.open(this.modalContent, {size: "lg"});
   }
 
@@ -365,7 +346,14 @@ export class CscComponent implements OnInit {
           if (response.shiftedRegistrations.length === 1 && this.repetitions === 1) {
             this.logger.info("Simple registration without repetitions shifted - updating the shown data")
             this.registration = response.shiftedRegistrations[0];
-            this.updateRange();
+            Object.assign(this.range.start, dayjs(this.registration.start));
+            Object.assign(this.range.end, dayjs(this.registration.end));
+            // this.range.start = dayjs( this.registration.start);
+            // this.range.end = dayjs( this.registration.end);
+            this.rangeChange.emit(this.range);
+            console.log("range: " + JSON.stringify(this.range))
+            console.log("registration.start: " + JSON.stringify(this.registration.start))
+            console.log("registration.end: " + JSON.stringify(this.registration.end))
           }
         }
       }, response => {
@@ -386,36 +374,8 @@ export class CscComponent implements OnInit {
   }
 
   onTimeChange(): void {
-    console.log(this.timeFrom.hour);
-    if (this.range.start instanceof Date) {
-      Object.assign(this.registration.start, this.range.start);
-    } else {
-      // @ts-ignore
-      this.registration.start.setFullYear(this.range.start.year(), this.range.start.month(), this.range.start.date())
-    }
-    this.registration.start.setHours(this.timeFrom.hour);
-    this.registration.start.setMinutes(this.timeFrom.minute);
-    if (this.range.end instanceof Date) {
-      Object.assign(this.registration.end, this.range.end);
-    } else {
-      // @ts-ignore
-      this.registration.end.setFullYear(this.range.end.year(), this.range.end.month(), this.range.end.date())
-    }
-    this.registration.end.setHours(this.timeTo.hour);
-    this.registration.end.setMinutes(this.timeTo.minute);
-    console.log("Registration start: " + this.registration.start)
-    console.log("Registration end: " + this.registration.end)
-    this.registrationChange.emit(this.registration);
-  }
-
-  updateRange(): void {
-    // @ts-ignore
-    this.range.start.year(this.registration.start.getFullYear());
-    // @ts-ignore
-    this.range.start.month(this.registration.start.getMonth());
-    // @ts-ignore
-    this.range.start.date(this.registration.start.getDate());
-    this.range.end = this.registration.end;
+    this.registration.start = this.range.start.toDate();
+    this.registration.end = this.range.end.toDate();
   }
 
   isHovered(date: NgbDate): boolean {

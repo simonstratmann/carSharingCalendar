@@ -283,6 +283,10 @@
               <input type="text"
                      ngxDaterangepickerMd
                      [locale]="{applyLabel: 'ok', format: 'DD.MM.YYYY'}"
+                     [timePicker]="true"
+                     [timePickerSeconds]="false"
+                     [timePickerIncrement]="15"
+                     [timePicker24Hour]="true"
                      startKey="start"
                      endKey="end"
                      [(ngModel)]="range"
@@ -291,25 +295,6 @@
                      name="daterange"
                      style="margin-top: 43px"
               />
-            </div>
-            <div class="col">
-              <div class="row">
-                <div class="col-md-auto">
-                  <ngb-timepicker [(ngModel)]="timeFrom" [minuteStep]="15" name="time" (ngModelChange)="onTimeChange()"></ngb-timepicker>
-                </div>
-                <div class="col-1" style="width: 5%; margin-top: 45px">
-                  bis
-                </div>
-                <div class="col-md-auto">
-                  <ngb-timepicker [(ngModel)]="timeTo" [minuteStep]="15" name="time2" (ngModelChange)="onTimeChange()"></ngb-timepicker>
-                </div>
-              </div>
-              <div class="row" style="margin-top: 20px" [hidden]="registration.id !== undefined">
-                <div class="col">
-                  Wiederhole für die nächsten Wochen: <input type="number" name="repetitions" min="1"
-                                                             [(ngModel)]="repetitions" style="width: 40px"/>
-                </div>
-              </div>
             </div>
           </div>
           <br>
