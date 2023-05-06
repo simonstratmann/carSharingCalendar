@@ -133,10 +133,9 @@
         <th style="width: 15%">Ende</th>
         <th style="width: 15%">FahrerIn</th>
         <th style="width: 60%">Titel</th>
-        <th style="width: 15%">Löschen</th>
+        <th style="width: 15%">Bearbeiten</th>
       </tr>
       </thead>
-
       <tbody>
       <tr *ngFor="let event of events">
         <td>
@@ -186,6 +185,9 @@
           />
         </td>
         <td>
+          <button class="btn btn-primary" (click)="addRegistration(event.meta.event, false)">
+            Bearbeiten
+          </button>
           <button class="btn btn-danger" (click)="deleteRegistration(event.meta.event.id)">
             Löschen
           </button>

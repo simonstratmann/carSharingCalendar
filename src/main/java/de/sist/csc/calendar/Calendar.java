@@ -4,6 +4,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import javax.transaction.Transactional;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
@@ -31,6 +32,13 @@ public class Calendar {
     public synchronized void addRegistration(Registration registration) {
         final Registration addedRegistration = repo.save(registration);
         log.info("Added registration {} ", addedRegistration);
+    }
+
+    @Transactional
+    public synchronized void changeRegistration(Registration toUpdate) {
+        final Registration before = repo.getReferenceById(toUpdate.getId());
+        repo.save(toUpdate);
+        log.info("Updated registration from {} to {} ", before, toUpdate);
     }
 
     public synchronized boolean deleteRegistration(long id) {

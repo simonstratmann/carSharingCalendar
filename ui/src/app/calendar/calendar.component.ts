@@ -1,4 +1,13 @@
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, Pipe, PipeTransform, TemplateRef, ViewChild} from "@angular/core";
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  OnInit,
+  Pipe,
+  PipeTransform,
+  TemplateRef,
+  ViewChild
+} from "@angular/core";
 import {endOfDay, isSameDay, isSameMonth, startOfDay} from "date-fns";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Subject} from "rxjs";
@@ -268,7 +277,7 @@ export class CscComponent implements OnInit {
   }
 
   addRegistration(registration: Registration, doFinish: boolean): void {
-    this.logger.info("Adding new registration: ", registration);
+    this.logger.info("Adding new or updating  registration: ", registration);
     this.cookieService.set("username", registration.username, 300);
     this.http.post("/api/registrations", registration).subscribe(response => {
       this.logger.info(response);
