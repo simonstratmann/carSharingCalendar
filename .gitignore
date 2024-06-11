@@ -30,3 +30,5 @@ ui/node_modules
 cache/
 *.db
 /backup
+
+openaiRequests/http-client.private.env.json

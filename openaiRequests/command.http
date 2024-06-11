@@ -1,0 +1,29 @@
+POST https://api.openai.com/v1/chat/completions
+Content-Type: application/json
+Authorization: Bearer {{openAiKey}}
+
+
+{
+  "model": "gpt-4o",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a helpful assistant designed to output JSON. Your task is to return a JSON in the format: {\"start\": \"...\", \"end\": \"...\", \"title\": \"...\", \"text\": \"...\"}. Your input is a german command for an appointment with a beginning and an end, a title and an optional text. Beginning and end are always full timestamps in ISO format."
+    },
+    {
+      "role": "user",
+      "content": "Ich möchte eine Registrierung für den 20. Juli um 14 Uhr für zwei Stunden für meinen Schwimmbadbesuch"
+    }
+  ],
+  "response_format": {
+    "type": "json_object"
+  }
+}
+
+<> 2024-06-11T165950.200.json
+<> 2024-06-11T165858.200.json
+<> 2024-06-11T165815.200.json
+<> 2024-06-11T165808.400.json
+<> 2024-06-11T165540.400.json
+<> 2024-06-11T165506.404.json
+<> 2024-06-11T165431.404.json

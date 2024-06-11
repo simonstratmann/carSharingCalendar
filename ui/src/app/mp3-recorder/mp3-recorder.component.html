@@ -1,0 +1,6 @@
+<div class="recorder">
+    <button (click)="toggleRecording()" [class.recording]="recording">
+        <i class="bi" [class.bi-mic]="!recording" [class.bi-mic-fill]="recording"></i>
+        {{ recording ? 'Nehme auf...' : 'Sprachbefehl' }}
+    </button>
+</div>

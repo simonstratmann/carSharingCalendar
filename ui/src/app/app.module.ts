@@ -12,11 +12,13 @@ import {CookieService} from "ngx-cookie-service";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {AngularDateHttpInterceptor} from "@shared/DateHttpInterceptor";
 import {LogbookComponent} from './logbook/logbook.component';
+import {Mp3RecorderComponent} from './mp3-recorder/mp3-recorder.component';
 
 @NgModule({
   declarations: [
     AppComponent,
-    LogbookComponent
+      LogbookComponent,
+      Mp3RecorderComponent
   ],
   imports: [
     CscCalendarModule,

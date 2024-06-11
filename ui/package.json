@@ -47,6 +47,7 @@
     "date-fns": "^2.28.0",
     "dayjs": "^1.11.7",
     "flatpickr": "4.6.9",
+    "lamejs": "^1.2.1",
     "lodash-es": "^4.17.21",
     "moment": "^2.29.1",
     "ngx-cookie-service": "^13.1.2",

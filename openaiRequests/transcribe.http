@@ -1,0 +1,16 @@
+POST https://api.openai.com/v1/audio/transcriptions
+Authorization: Bearer {{openAiKey}}
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="audio.mp3"
+
+< C:\Users\strat\IdeaProjects\carSharingCalendar\src\test\resources\voicecommand1.mp3
+--WebAppBoundary
+Content-Disposition: form-data; name="model"
+
+whisper-1
+--WebAppBoundary--
+
+###
+
