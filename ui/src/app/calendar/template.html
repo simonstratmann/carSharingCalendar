@@ -133,7 +133,7 @@
         <th style="width: 15%">Ende</th>
         <th style="width: 15%">FahrerIn</th>
         <th style="width: 60%">Titel</th>
-        <th style="width: 15%">Bearbeiten</th>
+          <th style="width: 15%">Löschen</th>
       </tr>
       </thead>
       <tbody>
@@ -187,11 +187,8 @@
           />
         </td>
         <td>
-          <button class="btn btn-primary" (click)="openRegistrationDialog(event.meta.event)">
-            Bearbeiten
-          </button>
           <button class="btn btn-danger" (click)="deleteRegistration(event.meta.event.id)">
-            Löschen
+              <i class="bi bi-trash" style="margin: 0"></i>
           </button>
         </td>
       </tr>
@@ -271,33 +268,36 @@
             class="form-control"
             type="text"
             name="title"
-            [ngModel]="registration.title"
+            [(ngModel)]="registration.title"
           />
         </div>
         <div class="form-group">
           <label>Zeitraum</label><br>
           <div class="row">
             <div class="col-sm-4">
-              <!--              <ngb-datepicker #dp (dateSelect)="onDateSelection($event)" [(ngModel)]="range" [displayMonths]="1" [dayTemplate]="dateRangeTemplate" outsideDays="hidden">-->
-              <!--              </ngb-datepicker>-->
-              <input type="text"
-                     ngxDaterangepickerMd
-                     [locale]="{applyLabel: 'ok', format: 'DD.MM.YYYY'}"
-                     [timePicker]="true"
-                     [timePickerSeconds]="false"
-                     [timePickerIncrement]="15"
-                     [timePicker24Hour]="true"
-                     startKey="start"
-                     endKey="end"
-                     [(ngModel)]="range"
-                     (datesUpdated)="onTimeChange()"
-                     (rangeClicked)="onTimeChange()"
-                     name="daterange"
-                     style="margin-top: 43px"
-              />
+                <ngb-datepicker #dp (dateSelect)="onDateSelection($event)" [displayMonths]="1" [dayTemplate]="dateRangeTemplate" outsideDays="hidden">
+                </ngb-datepicker>
+            </div>
+              <div class="col">
+                  <div class="row">
+                      <div class="col-md-auto">
+                          <ngb-timepicker [(ngModel)]="timeFrom" [minuteStep]="15" name="time" (ngModelChange)="onTimeChange()"></ngb-timepicker>
+                      </div>
+                      <div class="col-1" style="width: 5%; margin-top: 45px">
+                          bis
+                      </div>
+                      <div class="col-md-auto">
+                          <ngb-timepicker [(ngModel)]="timeTo" [minuteStep]="15" name="time2" (ngModelChange)="onTimeChange()"></ngb-timepicker>
+                      </div>
+                  </div>
+                  <div class="row" style="margin-top: 20px">
+                      <div class="col">
+                          Wiederhole für die nächsten Wochen: <input type="number" name="repetitions" min="1" [(ngModel)]="repetitions" style="width: 40px"/>
+                      </div>
             </div>
           </div>
-          <br>
+          </div>
+            {{ registration.start | date: "d.M.y H:mm" }} - {{ registration.end | date: "d.M.y H:mm" }}
         </div>
 
         <div class="form-group" style="margin-top: 10px">
@@ -305,7 +305,7 @@
           <textarea
             class="form-control"
             rows="3"
-            name="text"
+            name="title"
             [(ngModel)]="registration.text"
           ></textarea>
         </div>
