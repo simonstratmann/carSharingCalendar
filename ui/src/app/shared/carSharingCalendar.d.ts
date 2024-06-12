@@ -19,3 +19,11 @@ export interface ConflictCheckResponse {
   shiftedRegistrations?: Registration[];
   blockedRegistrations?: Registration[];
 }
+
+
+export interface AssistantRegistration {
+    start: Date;
+    end: Date;
+    title: string;
+    text?: string;
+}

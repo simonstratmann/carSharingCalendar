@@ -1,10 +1,10 @@
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, OnInit, Pipe, PipeTransform, TemplateRef, ViewChild} from "@angular/core";
+import {ChangeDetectionStrategy, ChangeDetectorRef, Component, NgZone, OnInit, Pipe, PipeTransform, TemplateRef, ViewChild} from "@angular/core";
 import {endOfDay, isSameDay, isSameMonth, startOfDay} from "date-fns";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Subject} from "rxjs";
-import {NgbDate, NgbModal, NgbModalRef} from "@ng-bootstrap/ng-bootstrap";
+import {NgbDate, NgbDateStruct, NgbModal, NgbModalRef} from "@ng-bootstrap/ng-bootstrap";
 import {CalendarEvent, CalendarEventAction, CalendarMonthViewDay, CalendarView} from "angular-calendar";
-import {ConflictCheckResponse, Registration} from "@shared/carSharingCalendar";
+import {AssistantRegistration, ConflictCheckResponse, Registration} from "@shared/carSharingCalendar";
 import {NGXLogger} from "ngx-logger";
 import {DatePipe, registerLocaleData} from "@angular/common";
 import localeDe from "@angular/common/locales/de";
@@ -88,12 +88,11 @@ function userToColor(user: string): { primary: string, secondary: string } {
         `,
     ],
     templateUrl: "template.html",
-
 })
 
 export class CscComponent implements OnInit {
 
-    constructor(private modalService: NgbModal, private http: HttpClient, private logger: NGXLogger, private changeDetection: ChangeDetectorRef, private toastService: ToastService, private cookieService: CookieService) {
+    constructor(private modalService: NgbModal, private http: HttpClient, private logger: NGXLogger, private changeDetection: ChangeDetectorRef, private toastService: ToastService, private cookieService: CookieService, private ngZone: NgZone) {
         registerLocaleData(localeDe, "de-DE", localeDeExtra);
     }
 
@@ -155,6 +154,8 @@ export class CscComponent implements OnInit {
 
     fromDate: NgbDate;
     toDate: NgbDate | null = null;
+    date: NgbDateStruct;
+    processing = false;
 
     ngOnInit(): void {
         this.fetchEvents();
@@ -164,7 +165,6 @@ export class CscComponent implements OnInit {
         this.eventInfoModalData = {event, action};
         this.reservationDetailModal = this.modalService.open(this.eventModalContent, {size: "lg"});
     }
-
 
     dayClicked({date, events}: { date: Date; events: CalendarEvent[] }): void {
         if (isSameMonth(date, this.viewDate)) {
@@ -247,8 +247,8 @@ export class CscComponent implements OnInit {
         this.repetitions = 1;
         this.submittedRepetitions = 1;
         this.conflictCheckResponseShown = false;
-        this.fromDate = NgbDate.from({year: new Date().getFullYear(), month: new Date().getMonth(), day: new Date().getDay()});
-        this.toDate = NgbDate.from({year: new Date().getFullYear(), month: new Date().getMonth(), day: new Date().getDay()});
+        this.fromDate = NgbDate.from({year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate()});
+        this.toDate = NgbDate.from({year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate()});
         this.registration.username = this.cookieService.get("username");
         this.registration.start = new Date();
         this.registration.start.setMinutes(0);
@@ -352,6 +352,7 @@ export class CscComponent implements OnInit {
     }
 
     onDateSelection(date: NgbDate): void {
+        console.log(date);
         if (!this.fromDate && !this.toDate) {
             this.fromDate = date;
             this.registration.start = this.ngDateToReservation(this.fromDate, this.registration.start);
@@ -371,14 +372,48 @@ export class CscComponent implements OnInit {
     }
 
     isInside(date: NgbDate): boolean {
-        return this.toDate && date.after(this.fromDate) && date.before(this.toDate);
+        let isInside = this.toDate && date.after(this.fromDate) && date.before(this.toDate);
+        // console.log("Call to isInside for " + JSON.stringify(date) + ": " + isInside + " for fromDate " + JSON.stringify(this.fromDate) + " and toDate " + JSON.stringify(this.toDate));
+        return isInside;
     }
 
     isRange(date: NgbDate): boolean {
-        return date.equals(this.fromDate) || (this.toDate && date.equals(this.toDate)) || this.isInside(date) || this.isHovered(date);
+        let isRange = date.equals(this.fromDate) || (this.toDate && date.equals(this.toDate)) || this.isInside(date) || this.isHovered(date);
+        // console.log("Call to isRange for " + JSON.stringify(date) + ": " + isRange + " for fromDate " + JSON.stringify(this.fromDate) + " and toDate " + JSON.stringify(this.toDate));
+        return isRange;
     }
 
 
+    onVoiceCommand(audioBlob: Blob) {
+        console.log("Recording finished");
+        const formData = new FormData();
+        formData.append("audio", audioBlob, "recording.wav");
+        console.log("Registration before: ", this.registration);
+        this.processing = true;
+        this.http.post("/api/assistant", formData, {})
+            .subscribe((response: AssistantRegistration) => {
+
+                this.ngZone.run(() => {
+                    this.processing = false;
+                    this.registration.start = response.start;
+
+                    this.fromDate = NgbDate.from({year: response.start.getFullYear(), month: response.start.getMonth() + 1, day: response.start.getDate()})
+                    this.timeFrom = {hour: this.registration.start.getHours(), minute: this.registration.start.getMinutes()}
+
+                    this.registration.end = response.end;
+                    this.toDate = NgbDate.from({year: response.end.getFullYear(), month: response.end.getMonth() + 1, day: response.end.getDate()})
+                    this.timeTo = {hour: this.registration.end.getHours(), minute: this.registration.end.getMinutes()}
+
+                    this.date = this.fromDate;
+                    this.registration.title = response.title;
+                    this.registration.text = response.text;
+                    console.log(this.date);
+                    console.log("Registration after: ", this.fromDate, this.timeFrom, this.toDate, this.timeTo,);
+                });
+            }, response => {
+                this.toastService.show(response, {classname: "bg-danger text-light"});
+            });
+    }
 }
 
 @Pipe({name: "formatDayRegistration"})

@@ -7,6 +7,7 @@ import {adapterFactory} from 'angular-calendar/date-adapters/date-fns';
 import {NgbAlertModule, NgbDatepickerModule, NgbModalModule, NgbTimepickerModule} from '@ng-bootstrap/ng-bootstrap';
 import {CscComponent, DayColorPipe, FormatDayRegistrationPipe} from "@calendar/calendar.component";
 import {NgxDaterangepickerMd} from 'ngx-daterangepicker-material';
+import {Mp3RecorderModule} from "@app/mp3-recorder/mp3-recorder.module";
 
 
 @NgModule({
@@ -26,6 +27,7 @@ import {NgxDaterangepickerMd} from 'ngx-daterangepicker-material';
         NgbDatepickerModule,
         NgbTimepickerModule,
         NgxDaterangepickerMd.forRoot(),
+        Mp3RecorderModule,
     ]
 })
 export class CscCalendarModule {
