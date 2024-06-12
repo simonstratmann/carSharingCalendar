@@ -1,7 +1,9 @@
 <div class="recorder">
-    <button (click)="toggleRecording()" [class.recording]="recording" [class.hidden]="processing" [class.visible]="!processing">
+    <button (click)="toggleRecording()" [class.recording]="recording" [class.hidden]="assistantState == 'PROCESSING'"
+            [class.visible]="assistantState != 'PROCESSING'">
         <i class="bi" [class.bi-mic]="!recording" [class.bi-mic-fill]="recording"></i>
         {{ recording ? 'Nehme auf...' : 'Sprachbefehl' }}
     </button>
-    <span class="loader" [class.visible]="processing" [class.hidden]="!processing"></span>
+    <span class="loader" [class.hidden]="assistantState != 'PROCESSING'" [class.visible]="assistantState == 'PROCESSING'"></span>
+    <div *ngIf="assistantState == 'PROCESSING'" style="margin-top: 20px">Moment bitte...</div>
 </div>

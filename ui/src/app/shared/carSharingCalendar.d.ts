@@ -27,3 +27,5 @@ export interface AssistantRegistration {
     title: string;
     text?: string;
 }
+
+export type AssistantState = 'INACTIVE' | 'RECORDING' | 'PROCESSING';

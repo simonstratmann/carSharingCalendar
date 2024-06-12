@@ -1,4 +1,5 @@
 import {Component, EventEmitter, Input, Output} from "@angular/core";
+import {AssistantState} from "@shared/carSharingCalendar";
 
 @Component({
     selector: "app-mp3-recorder",
@@ -7,7 +8,7 @@ import {Component, EventEmitter, Input, Output} from "@angular/core";
 })
 export class Mp3RecorderComponent {
     @Output() recordingFinished = new EventEmitter<Blob>();
-    @Input() processing = false;
+    @Input() assistantState: AssistantState;
     recording = false;
     mediaRecorder!: MediaRecorder;
     audioChunks: Blob[] = [];
@@ -29,6 +30,7 @@ export class Mp3RecorderComponent {
 
             this.recording = true;
             this.mediaRecorder.start();
+            this.assistantState = "RECORDING";
         } else {
             this.mediaRecorder.stop();
             this.recording = false;

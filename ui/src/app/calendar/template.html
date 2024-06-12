@@ -250,7 +250,7 @@
 <ng-template #newRegistrationModalContent let-close="close">
     <div class="modal-body">
         <div>
-            <app-mp3-recorder (recordingFinished)="onVoiceCommand($event)" [processing]="processing"></app-mp3-recorder>
+            <app-mp3-recorder (recordingFinished)="onVoiceCommand($event)" [assistantState]="assistantState"></app-mp3-recorder>
             <form>
                 <div class="form-group">
                     <label>BenutzerIn</label>

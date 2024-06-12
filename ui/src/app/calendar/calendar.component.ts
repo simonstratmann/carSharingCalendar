@@ -4,7 +4,7 @@ import {HttpClient, HttpParams} from "@angular/common/http";
 import {Subject} from "rxjs";
 import {NgbDate, NgbDateStruct, NgbModal, NgbModalRef} from "@ng-bootstrap/ng-bootstrap";
 import {CalendarEvent, CalendarEventAction, CalendarMonthViewDay, CalendarView} from "angular-calendar";
-import {AssistantRegistration, ConflictCheckResponse, Registration} from "@shared/carSharingCalendar";
+import {AssistantRegistration, AssistantState, ConflictCheckResponse, Registration} from "@shared/carSharingCalendar";
 import {NGXLogger} from "ngx-logger";
 import {DatePipe, registerLocaleData} from "@angular/common";
 import localeDe from "@angular/common/locales/de";
@@ -155,10 +155,11 @@ export class CscComponent implements OnInit {
     fromDate: NgbDate;
     toDate: NgbDate | null = null;
     date: NgbDateStruct;
-    processing = false;
+    assistantState: AssistantState;
 
     ngOnInit(): void {
         this.fetchEvents();
+        this.assistantState = "INACTIVE";
     }
 
     handleEvent(action: string, event: CalendarEvent): void {
@@ -388,13 +389,16 @@ export class CscComponent implements OnInit {
         console.log("Recording finished");
         const formData = new FormData();
         formData.append("audio", audioBlob, "recording.wav");
-        console.log("Registration before: ", this.registration);
-        this.processing = true;
+        this.ngZone.run(() => {
+            this.assistantState = "PROCESSING";
+        });
+        console.log("Starting processing");
         this.http.post("/api/assistant", formData, {})
             .subscribe((response: AssistantRegistration) => {
 
                 this.ngZone.run(() => {
-                    this.processing = false;
+                    this.assistantState = "INACTIVE";
+                    console.log("Stopped processing");
                     this.registration.start = response.start;
 
                     this.fromDate = NgbDate.from({year: response.start.getFullYear(), month: response.start.getMonth() + 1, day: response.start.getDate()})
@@ -407,8 +411,6 @@ export class CscComponent implements OnInit {
                     this.date = this.fromDate;
                     this.registration.title = response.title;
                     this.registration.text = response.text;
-                    console.log(this.date);
-                    console.log("Registration after: ", this.fromDate, this.timeFrom, this.toDate, this.timeTo,);
                 });
             }, response => {
                 this.toastService.show(response, {classname: "bg-danger text-light"});
