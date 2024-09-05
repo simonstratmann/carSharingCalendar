@@ -1,4 +1,14 @@
-import {ChangeDetectionStrategy, ChangeDetectorRef, Component, NgZone, OnInit, Pipe, PipeTransform, TemplateRef, ViewChild} from "@angular/core";
+import {
+    ChangeDetectionStrategy,
+    ChangeDetectorRef,
+    Component,
+    NgZone,
+    OnInit,
+    Pipe,
+    PipeTransform,
+    TemplateRef,
+    ViewChild
+} from "@angular/core";
 import {endOfDay, isSameDay, isSameMonth, startOfDay} from "date-fns";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Subject} from "rxjs";
@@ -399,6 +409,7 @@ export class CscComponent implements OnInit {
                 this.ngZone.run(() => {
                     this.assistantState = "INACTIVE";
                     console.log("Stopped processing");
+                    console.log("Received response: " + JSON.stringify(response));
                     this.registration.start = response.start;
 
                     this.fromDate = NgbDate.from({year: response.start.getFullYear(), month: response.start.getMonth() + 1, day: response.start.getDate()})
@@ -411,6 +422,7 @@ export class CscComponent implements OnInit {
                     this.date = this.fromDate;
                     this.registration.title = response.title;
                     this.registration.text = response.text;
+                    this.changeDetection.detectChanges()
                 });
             }, response => {
                 this.toastService.show(response, {classname: "bg-danger text-light"});

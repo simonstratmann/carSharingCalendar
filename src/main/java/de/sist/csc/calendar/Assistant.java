@@ -4,14 +4,19 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import lombok.SneakyThrows;
+import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.client.RestTemplateBuilder;
-import org.springframework.http.*;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -58,15 +63,14 @@ public class Assistant {
                 .defaultHeader("Content-Type", "multipart/form-data")
                 .build()
                 .postForEntity("https://api.openai.com/v1/audio/transcriptions", map, OpenAiTranscriptionResponse.class);
-        log.info("Received transcription result {}", responseEntity.getBody());
+        log.info("Received transcription result {}", responseEntity.getBody().text);
         return responseEntity.getBody().text;
     }
 
     private String convert(String command) {
-
         final OpenAiChatCompletionRequest request = new OpenAiChatCompletionRequest();
         request.model = "gpt-4o";
-        request.messages.add(new OpenAiChatCompletionRequest.Message("system", "You are a helpful assistant designed to output JSON. Your task is to return a JSON in the format: {\"start\": \"...\", \"end\": \"...\", \"title\": \"...\", \"text\": \"...\"}. Your input is a german command for a reservation for a car the user shares with their neighbors, with a beginning and an end, a title and an optional text. Beginning and end are always full timestamps in ISO format: 2024-06-11T18:46:30Z. If the title is too long shorten it to three or four words."));
+        request.messages.add(new OpenAiChatCompletionRequest.Message("system", "You are a helpful assistant designed to output JSON. Your task is to return a JSON in the format: {\"start\": \"...\", \"end\": \"...\", \"title\": \"...\", \"text\": \"...\"}. Your input is a german command for a reservation for a car the user shares with their neighbors, with a beginning and an end, a title and an optional text. Beginning and end are always full timestamps in ISO format: 2024-06-11T18:46:30Z. If the title is too long shorten it to three words. The current datetime in ISO-8601 is " + LocalDateTime.now()));
         request.messages.add(new OpenAiChatCompletionRequest.Message("user", command));
         request.responseFormat.type = "json_object";
 
@@ -86,8 +90,10 @@ public class Assistant {
     }
 
     @SuppressWarnings({"PublicField", "unused"})
+    @ToString
     private static class OpenAiChatCompletionRequest {
 
+        @ToString
         public static class Message {
             public String role;
             public String content;
@@ -98,6 +104,7 @@ public class Assistant {
             }
         }
 
+        @ToString
         public static class ResponseFormat {
             public String type = "json_object";
         }
@@ -111,6 +118,7 @@ public class Assistant {
     }
 
     @SuppressWarnings({"PublicField", "unused"})
+    @ToString
     private static class OpenAiChatCompletionResponse {
         public static class Message {
             @JsonProperty("role")
@@ -121,6 +129,7 @@ public class Assistant {
         }
 
         @SuppressWarnings("PublicField")
+        @ToString
         public static class Choice {
             @JsonProperty("index")
             public int index;
@@ -136,6 +145,7 @@ public class Assistant {
         }
 
         @SuppressWarnings("PublicField")
+        @ToString
         public static class Usage {
             @JsonProperty("prompt_tokens")
             public int promptTokens;
