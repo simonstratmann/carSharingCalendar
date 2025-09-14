@@ -32,3 +32,4 @@ cache/
 /backup
 
 openaiRequests/http-client.private.env.json
+config/
