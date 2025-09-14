@@ -1,5 +1,5 @@
 import {HTTP_INTERCEPTORS, HttpClientModule} from "@angular/common/http";
-import {NgModule} from "@angular/core";
+import {NgModule, LOCALE_ID} from "@angular/core";
 import {BrowserModule} from "@angular/platform-browser";
 import {RouterModule} from "@angular/router";
 import {RoutingModule} from "@app/routing/routing.module";
@@ -11,6 +11,11 @@ import {AppComponent} from "./app.component";
 import {CookieService} from "ngx-cookie-service";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 import {AngularDateHttpInterceptor} from "@shared/DateHttpInterceptor";
+
+import {registerLocaleData} from "@angular/common";
+import localeDe from "@angular/common/locales/de";
+
+registerLocaleData(localeDe);
 
 @NgModule({
   declarations: [
@@ -34,6 +39,10 @@ import {AngularDateHttpInterceptor} from "@shared/DateHttpInterceptor";
       provide: HTTP_INTERCEPTORS,
       useClass: AngularDateHttpInterceptor,
       multi: true
+    },
+    {
+      provide: LOCALE_ID,
+      useValue: 'de'
     }],
   bootstrap: [AppComponent]
 })

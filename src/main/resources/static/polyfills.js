@@ -1000,7 +1000,6 @@
         }
 
         const originalInstanceKey = zoneSymbol('originalInstance');
-
 // wrap some native API on `window`
         function patchClass(className) {
             const OriginalClass = _global[className];
@@ -1097,7 +1096,6 @@
             }
             return delegate;
         }
-
 // TODO: @JiaLiPassion, support cancel task later if necessary
         function patchMacroTask(obj, funcName, metaCreator) {
             let setNative = null;

@@ -1,15 +1,22 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light ">
-  <div class="container-md">
-    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-      <i class="navbar-brand"><i class="bi bi-calendar-event"></i>Autoteiler</i>
-    </ul>
-    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-      <a class="nav-link" href="#" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Kalender </a>
-
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <div class="container-fluid px-3">
+        <div class="navbar-brand">
+            <i class="bi bi-calendar-event me-2"></i>
+            <span class="d-none d-sm-inline">Autoteiler</span>
+            <span class="d-sm-none">Auto</span>
+        </div>
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" href="#" routerLink="/" routerLinkActive="active"
+                   [routerLinkActiveOptions]="{exact: true}">
+                    <i class="bi bi-calendar3 d-sm-none"></i>
+                    <span class="d-none d-sm-inline">Kalender</span>
+                </a>
+            </li>
     </ul>
   </div>
 </nav>
-<div class="container">
+<div class="main-content">
   <router-outlet></router-outlet>
 </div>
 

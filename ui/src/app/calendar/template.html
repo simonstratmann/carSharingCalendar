@@ -1,66 +1,78 @@
-<div class="row text-center">
-    <div class="col-md-4">
-        <div class="btn-group">
-            <div
-                    class="btn btn-primary"
-                    mwlCalendarPreviousView
-                    [view]="view"
-                    [(viewDate)]="viewDate"
-                    (viewDateChange)="closeOpenMonthViewDay()"
-            >
-                <span *ngIf="view == CalendarView.Day">Gestern</span>
-                <span *ngIf="view == CalendarView.Week">Letzte Woche</span>
-                <span *ngIf="view == CalendarView.Month">Letzter Monat</span>
-            </div>
-            <div
-                    class="btn btn-outline-secondary"
-                    mwlCalendarToday
-                    [(viewDate)]="viewDate"
-            >
-                Heute
-            </div>
-            <div
-                    class="btn btn-primary"
-                    mwlCalendarNextView
-                    [view]="view"
-                    [(viewDate)]="viewDate"
-                    (viewDateChange)="closeOpenMonthViewDay()">
-                <span *ngIf="view == CalendarView.Day">Morgen</span>
-                <span *ngIf="view == CalendarView.Week">Nächste Woche</span>
-                <span *ngIf="view == CalendarView.Month">Nächster Monat</span>
+<div class="calendar-container">
+    <!-- Mobile-first responsive navigation -->
+    <div class="row text-center mb-3 mx-0">
+        <!-- Navigation buttons - stack on mobile -->
+        <div class="col-12 col-md-4 mb-2 mb-md-0 px-1">
+            <div class="btn-group btn-group-sm w-100" role="group">
+                <button
+                        class="btn btn-primary btn-sm flex-fill"
+                        mwlCalendarPreviousView
+                        [view]="view"
+                        [(viewDate)]="viewDate"
+                        (viewDateChange)="closeOpenMonthViewDay()"
+                >
+                    <span>←</span>
+                    <span class="d-none d-md-inline ms-1" *ngIf="view == CalendarView.Day">Gestern</span>
+                    <span class="d-none d-md-inline ms-1" *ngIf="view == CalendarView.Week">Woche</span>
+                    <span class="d-none d-md-inline ms-1" *ngIf="view == CalendarView.Month">Monat</span>
+                </button>
+                <button
+                        class="btn btn-outline-secondary btn-sm flex-fill"
+                        mwlCalendarToday
+                        [(viewDate)]="viewDate"
+                >
+                    Heute
+                </button>
+                <button
+                        class="btn btn-primary btn-sm flex-fill"
+                        mwlCalendarNextView
+                        [view]="view"
+                        [(viewDate)]="viewDate"
+                        (viewDateChange)="closeOpenMonthViewDay()">
+                    <span class="d-none d-md-inline me-1" *ngIf="view == CalendarView.Day">Morgen</span>
+                    <span class="d-none d-md-inline me-1" *ngIf="view == CalendarView.Week">Woche</span>
+                    <span class="d-none d-md-inline me-1" *ngIf="view == CalendarView.Month">Monat</span>
+                    <span>→</span>
+                </button>
             </div>
         </div>
-    </div>
-    <div class="col-md-4">
-        <h3>{{ viewDate | calendarDate:(view + 'ViewTitle'):'de-DE' }}</h3>
-    </div>
-    <div class="col-md-4">
-        <div class="btn-group">
-            <div
-                    class="btn btn-primary"
-                    (click)="setView(CalendarView.Month)"
-                    [class.active]="view === CalendarView.Month"
-            >
-                Monat
-            </div>
-            <div
-                    class="btn btn-primary"
-                    (click)="setView(CalendarView.Week)"
-                    [class.active]="view === CalendarView.Week"
-            >
-                Woche
-            </div>
-            <div
-                    class="btn btn-primary"
-                    (click)="setView(CalendarView.Day)"
-                    [class.active]="view === CalendarView.Day"
-            >
-                Tag
+
+        <!-- Calendar title -->
+        <div class="col-12 col-md-4 mb-2 mb-md-0 px-1">
+            <h5 class="mb-0 text-truncate">{{ viewDate | calendarDate:(view + 'ViewTitle'):'de-DE' }}</h5>
+        </div>
+
+        <!-- View selector -->
+        <div class="col-12 col-md-4 px-1">
+            <div class="btn-group btn-group-sm w-100" role="group">
+                <button
+                        class="btn btn-outline-primary btn-sm flex-fill"
+                        (click)="setView(CalendarView.Month)"
+                        [class.active]="view === CalendarView.Month"
+                >
+                    <span class="d-md-none">M</span>
+                    <span class="d-none d-md-inline">Monat</span>
+                </button>
+                <button
+                        class="btn btn-outline-primary btn-sm flex-fill"
+                        (click)="setView(CalendarView.Week)"
+                        [class.active]="view === CalendarView.Week"
+                >
+                    <span class="d-md-none">W</span>
+                    <span class="d-none d-md-inline">Woche</span>
+                </button>
+                <button
+                        class="btn btn-outline-primary btn-sm flex-fill"
+                        (click)="setView(CalendarView.Day)"
+                        [class.active]="view === CalendarView.Day"
+                >
+                    <span class="d-md-none">T</span>
+                    <span class="d-none d-md-inline">Tag</span>
+                </button>
             </div>
         </div>
     </div>
 </div>
-<br/>
 
 <ng-template #loading>
     <div class="text-center">
@@ -115,89 +127,87 @@
     <br/><br/><br/>
 
 
-    <h3>
-        Alle Reservierungen
-        <button class="btn btn-primary float-right" (click)="openRegistrationDialog()">
-            Neue Reservierung
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center mb-3">
+        <h4 class="mb-2 mb-sm-0">Alle Reservierungen</h4>
+        <button class="btn btn-primary btn-sm" (click)="openRegistrationDialog()">
+            <i class="bi bi-plus-circle me-1"></i>
+            <span class="d-none d-sm-inline">Neue Reservierung</span>
+            <span class="d-sm-none">Neu</span>
         </button>
-        <div class="clearfix"></div>
-    </h3>
+    </div>
 
-    <div class="table-responsive">
-        <table class="table table-bordered">
-            <thead>
-            <tr>
-                <th style="width: 15%">Beginn</th>
-                <th style="width: 15%">Ende</th>
-                <th style="width: 15%">FahrerIn</th>
-                <th style="width: 45%">Titel</th>
-                <th style="width: 15%">Bearbeiten</th>
-                <th style="width: 15%">Löschen</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr *ngFor="let event of events">
-                <td>
-                    <input
-                            class="form-control"
-                            type="text"
-                            mwlFlatpickr
-                            [(ngModel)]="event.start"
-                            (ngModelChange)="refresh.next()"
-                            [altInput]="true"
-                            [convertModelValue]="true"
-                            [enableTime]="true"
-                            dateFormat="Y-m-d H:i"
-                            altFormat="j.n.y H:i"
-                            placeholder="Leer"
-                    />
-                </td>
-                <td>
-                    <input
-                            class="form-control"
-                            type="text"
-                            mwlFlatpickr
-                            [(ngModel)]="event.end"
-                            (ngModelChange)="refresh.next()"
-                            [altInput]="true"
-                            [convertModelValue]="true"
-                            [enableTime]="true"
-                            dateFormat="Y-m-d H:i"
-                            altFormat="j.n.y H:i"
-                            placeholder="Leer"
-                    />
-                </td>
-                <td>
-                    <input
-                            type="text"
-                            class="form-control"
-                            [(ngModel)]="event.meta.event.username"
-                            disabled="true"
-                            (keyup)="refresh.next()"
-                    />
-                </td>
-                <td>
-                    <input
-                            type="text"
-                            class="form-control"
-                            [(ngModel)]="event.meta.event.title"
-                            disabled="true"
-                            (keyup)="refresh.next()"
-                    />
-                </td>
-                <td>
-                    <button class="btn btn-primary" (click)="openEditRegistrationDialog(event.meta.event)">
-                        <i class="bi bi-pencil" style="margin: 0"></i>
-                    </button>
-                </td>
-                <td>
-                    <button class="btn btn-danger" (click)="deleteRegistration(event.meta.event.id)">
-                        <i class="bi bi-trash" style="margin: 0"></i>
-                    </button>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+    <!-- Desktop table -->
+    <div class="d-none d-lg-block">
+        <div class="table-responsive">
+            <table class="table table-bordered table-sm">
+                <thead class="table-light">
+                <tr>
+                    <th style="width: 15%">Beginn</th>
+                    <th style="width: 15%">Ende</th>
+                    <th style="width: 15%">FahrerIn</th>
+                    <th style="width: 40%">Titel</th>
+                    <th style="width: 15%">Aktionen</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr *ngFor="let event of events">
+                    <td>
+                        <small>{{ event.start | date: 'd.M.y H:mm' }}</small>
+                    </td>
+                    <td>
+                        <small>{{ event.end | date: 'd.M.y H:mm' }}</small>
+                    </td>
+                    <td>
+                        <small>{{ event.meta.event.username }}</small>
+                    </td>
+                    <td>
+                        <small>{{ event.meta.event.title }}</small>
+                    </td>
+                    <td>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button class="btn btn-outline-primary btn-sm" (click)="openEditRegistrationDialog(event.meta.event)" title="Bearbeiten">
+                                <i class="bi bi-pencil"></i>
+                            </button>
+                            <button class="btn btn-outline-danger btn-sm" (click)="deleteRegistration(event.meta.event.id)" title="Löschen">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Mobile card layout -->
+    <div class="d-lg-none">
+        <div *ngFor="let event of events" class="card mb-3 shadow-sm">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12">
+                        <h6 class="card-title mb-1">
+                            <i class="bi bi-person-fill text-primary me-1"></i>
+                            {{ event.meta.event.username }}
+                        </h6>
+                        <p class="card-text mb-2">
+                            <strong>{{ event.meta.event.title }}</strong>
+                        </p>
+                        <div class="text-muted small mb-3">
+                            <i class="bi bi-clock me-1"></i>
+                            {{ event.start | date: 'd.M.y H:mm' }} - {{ event.end | date: 'd.M.y H:mm' }}
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-primary btn-sm flex-fill" (click)="openEditRegistrationDialog(event.meta.event)">
+                                <i class="bi bi-pencil me-1"></i>Bearbeiten
+                            </button>
+                            <button class="btn btn-danger btn-sm" (click)="deleteRegistration(event.meta.event.id)">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -258,132 +268,165 @@
 </ng-template>
 
 <ng-template #newRegistrationModalContent let-close="close">
-    <div class="modal-header">
-        <h4 class="modal-title">{{ isEditMode ? 'Reservierung bearbeiten' : 'Neue Reservierung' }}</h4>
-        <button type="button" class="close" aria-label="Close" (click)="close()">
-            <span aria-hidden="true">&times;</span>
-        </button>
-    </div>
-    <div class="modal-body">
-        <div>
-            <app-mp3-recorder (recordingFinished)="onVoiceCommand($event)" [assistantState]="assistantState"></app-mp3-recorder>
-            <form>
-                <div class="form-group">
-                    <label>BenutzerIn</label>
-                    <select class="form-control custom-select" [(ngModel)]="registration.username" name="username">
-                        <option>Hilde</option>
-                        <option>Kuni</option>
-                        <option>Marianne</option>
-                    </select>
+    <div class="modern-modal">
+        <!-- Header -->
+        <div class="modal-header-modern">
+            <h3 class="modal-title-modern">{{ isEditMode ? 'Bearbeiten' : 'Neue Reservierung' }}</h3>
+            <button type="button" class="btn-close-modern" (click)="close()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
 
-                </div>
-                <div class="form-group">
-                    <label>Titel</label>
-                    <input
-                            class="form-control"
-                            type="text"
-                            name="title"
-                            [(ngModel)]="registration.title"
-                    />
-                </div>
-                <div class="form-group">
-                    <label>Zeitraum</label><br>
-                    <div class="row">
-                        <div class="col-sm-4">
-                            <ngb-datepicker #dp (dateSelect)="onDateSelection($event)" [(ngModel)]="date" [displayMonths]="1" [dayTemplate]="dateRangeTemplate"
-                                            outsideDays="hidden" name="range">
-                            </ngb-datepicker>
+        <!-- Body -->
+        <div class="modal-body-modern">
+            <!-- Voice assistant -->
+            <div class="mb-4">
+                <app-mp3-recorder (recordingFinished)="onVoiceCommand($event)" [assistantState]="assistantState"></app-mp3-recorder>
+            </div>
 
-                        </div>
-                        <div class="col">
-                            <div class="row">
-                                <div class="col-md-auto">
-                                    <ngb-timepicker [(ngModel)]="timeFrom" [minuteStep]="15" name="time" (ngModelChange)="onTimeChange()"></ngb-timepicker>
-                                </div>
-                                <div class="col-1" style="width: 5%; margin-top: 45px">
-                                    bis
-                                </div>
-                                <div class="col-md-auto">
-                                    <ngb-timepicker [(ngModel)]="timeTo" [minuteStep]="15" name="time2" (ngModelChange)="onTimeChange()"></ngb-timepicker>
-                                </div>
-                            </div>
-                            <div class="row" style="margin-top: 20px" *ngIf="!isEditMode">
-                                <div class="col">
-                                    Wiederhole für die nächsten Wochen: <input type="number" name="repetitions" min="1" [(ngModel)]="repetitions"
-                                                                               style="width: 40px"/>
-                                </div>
-                            </div>
-                        </div>
+            <!-- Person Selection -->
+            <div class="form-section">
+                <label class="form-label-modern">Wer fährt?</label>
+                <div class="person-selector">
+                    <button type="button" class="person-btn"
+                            [class.active]="registration.username === 'Hilde'"
+                            (click)="registration.username = 'Hilde'">
+                        <i class="bi bi-person-fill"></i> Hilde
+                    </button>
+                    <button type="button" class="person-btn"
+                            [class.active]="registration.username === 'Kuni'"
+                            (click)="registration.username = 'Kuni'">
+                        <i class="bi bi-person-fill"></i> Kuni
+                    </button>
+                    <button type="button" class="person-btn"
+                            [class.active]="registration.username === 'Marianne'"
+                            (click)="registration.username = 'Marianne'">
+                        <i class="bi bi-person-fill"></i> Marianne
+                    </button>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <div class="form-section">
+                <label class="form-label-modern" for="title">Zweck (optional)</label>
+                <input type="text" id="title" class="form-input-modern"
+                       [(ngModel)]="registration.title"
+                       placeholder="z.B. Einkaufen, Arzt, ..." />
+            </div>
+
+            <!-- Date Selection -->
+            <div class="form-section">
+                <label class="form-label-modern">Datum wählen</label>
+                <div class="date-container">
+                    <ngb-datepicker #dp (dateSelect)="onDateSelection($event)"
+                                    [(ngModel)]="date" [displayMonths]="1"
+                                    [dayTemplate]="dateRangeTemplate"
+                                    outsideDays="hidden" name="range">
+                    </ngb-datepicker>
+                </div>
+            </div>
+
+            <!-- Time Selection -->
+            <div class="form-section">
+                <label class="form-label-modern">Uhrzeit</label>
+                <div class="time-section">
+                    <div class="time-input-group">
+                        <ngb-timepicker [(ngModel)]="timeFrom" [minuteStep]="15"
+                                       [size]="'small'" name="timeFrom"
+                                       (ngModelChange)="onTimeChange()"></ngb-timepicker>
                     </div>
-                    {{ registration.start | date: "d.M.y H:mm" }} - {{ registration.end | date: "d.M.y H:mm" }}
+                    <div class="time-separator">
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
+                    <div class="time-input-group">
+                        <ngb-timepicker [(ngModel)]="timeTo" [minuteStep]="15"
+                                       [size]="'small'" name="timeTo"
+                                       (ngModelChange)="onTimeChange()"></ngb-timepicker>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Time Display -->
+            <div class="time-display" *ngIf="registration.start && registration.end">
+                <i class="bi bi-clock"></i>
+                {{ registration.start | date: 'EEEE, d. MMMM y' : '' : 'de' }} <br>
+                <strong>{{ registration.start | date: 'HH:mm' }} - {{ registration.end | date: 'HH:mm' }}</strong>
+            </div>
+
+            <!-- Repetition (only for new) -->
+            <div class="form-section" *ngIf="!isEditMode">
+                <label class="form-label-modern">Wiederholung</label>
+                <div class="repetition-selector">
+                    <button type="button" class="repetition-btn"
+                            [class.active]="repetitions === 1"
+                            (click)="repetitions = 1">
+                        Einmal
+                    </button>
+                    <button type="button" class="repetition-btn"
+                            [class.active]="repetitions === 2"
+                            (click)="repetitions = 2">
+                        2 Wochen
+                    </button>
+                    <button type="button" class="repetition-btn"
+                            [class.active]="repetitions === 4"
+                            (click)="repetitions = 4">
+                        4 Wochen
+                    </button>
+                </div>
+                <div class="mt-2" *ngIf="![1,2,4].includes(repetitions)">
+                    <input type="number" class="form-input-modern"
+                           [(ngModel)]="repetitions" min="1" placeholder="Anzahl Wochen" />
+                </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-section">
+                <label class="form-label-modern" for="notes">Notizen (optional)</label>
+                <textarea id="notes" class="form-textarea-modern"
+                          [(ngModel)]="registration.text"
+                          placeholder="Weitere Informationen..."></textarea>
+            </div>
+
+            <!-- Conflict Alerts -->
+            <div class="conflict-alerts">
+                <div *ngIf="conflicCheckResponse.shiftedRegistrations.length === 1 && repetitions === 1"
+                     class="alert-modern alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <div>
+                        <strong>Zeit wurde angepasst</strong><br>
+                        <small>Überschneidung mit anderen Terminen vermieden</small>
+                    </div>
                 </div>
 
-                <div class="form-group" style="margin-top: 10px">
-                    <label>Text</label>
-                    <textarea
-                            class="form-control"
-                            rows="3"
-                            name="text"
-                            [(ngModel)]="registration.text"
-                    ></textarea>
+                <div *ngIf="conflicCheckResponse.blockedRegistrations.length > 0"
+                     class="alert-modern alert-danger">
+                    <i class="bi bi-x-circle"></i>
+                    <div>
+                        <strong>Konflikt gefunden</strong><br>
+                        <small>Zeit ist bereits belegt</small>
+                    </div>
                 </div>
 
-            </form>
-
-        </div>
-        <!-- Keine Wiederholung, der Termin wurde geshiftet    -->
-        <div *ngIf="conflicCheckResponse.shiftedRegistrations.length === 1 && repetitions === 1" style="margin-top: 20px">
-            <ngb-alert [dismissible]="false">
-                Der Termin wurde verändert, um andere Reservierungen zu berücksichtigen. Bitte neue Werte prüfen.<br>
-                Folgende Konflikte haben sich mit der Reservierung überschnitten:<br>
-                <span *ngFor="let conflict of conflicCheckResponse.shiftCausingRegistrations">
-        {{ conflict.username }}: {{ conflict.start | date: "d.M.y H:mm" }} - {{ conflict.end | date: "d.M.y H:mm" }}<br>
-      </span>
-            </ngb-alert>
-        </div>
-        <!-- Mehrere Termine aus der Reihe wurden geshiftet   -->
-        <div *ngIf="conflicCheckResponse.shiftedRegistrations.length > 0 && repetitions > 1" style="margin-top: 20px">
-            <ngb-alert [dismissible]="false">
-                Folgende Termine aus der Reihe mussten angepasst werden:<br>
-                <span *ngFor="let shifted of conflicCheckResponse.shiftedRegistrations">
-        {{ shifted.username }}: {{ shifted.start | date: "d.M.y H:mm" }} - {{ shifted.end | date: "d.M.y H:mm" }}<br>
-      </span>
-                <br>
-                Folgende Konflikte haben sich mit der Reservierung überschnitten:<br>
-                <span *ngFor="let conflict of conflicCheckResponse.shiftCausingRegistrations">
-        {{ conflict.username }}: {{ conflict.start | date: "d.M.y H:mm" }} - {{ conflict.end | date: "d.M.y H:mm" }}<br>
-      </span>
-            </ngb-alert>
-        </div>
-        <div *ngIf="conflicCheckResponse.blockedRegistrations.length > 0" style="margin-top: 20px">
-            <ngb-alert [dismissible]="false">
-                Folgende Termine können wegen Konflikten nicht reserviert werden:<br>
-                <span *ngFor="let blocked of conflicCheckResponse.blockedRegistrations">
-          {{ blocked.username }}: {{ blocked.start | date: "d.M.y H:mm" }} - {{ blocked.end | date: "d.M.y H:mm" }}<br>
-      </span>
-                <br>
-                Folgende Termine verursachen die Konflikte:<br>
-                <span *ngFor="let conflict of conflicCheckResponse.blockingRegistrations">
-          {{ conflict.username }}: {{ conflict.start | date: "d.M.y H:mm" }} - {{ conflict.end | date: "d.M.y H:mm" }}<br>
-      </span>
-            </ngb-alert>
-        </div>
-        <div *ngIf="(conflicCheckResponse.blockedRegistrations.length > 0 || conflicCheckResponse.shiftedRegistrations.length > 0) && conflicCheckResponse.unchangedRegistrations.length > 0"
-             style="margin-top: 20px">
-            <ngb-alert [dismissible]="false" type="success">
-                Folgende Termine können ohne Konflikte reserviert werden:<br>
-                <span *ngFor="let unchanged of conflicCheckResponse.unchangedRegistrations">
-          {{ unchanged.username }}: {{ unchanged.start | date: "d.M.y H:mm" }} - {{ unchanged.end | date: "d.M.y H:mm" }}<br>
-      </span>
-            </ngb-alert>
+                <div *ngIf="conflicCheckResponse.unchangedRegistrations.length > 0 && (conflicCheckResponse.blockedRegistrations.length > 0 || conflicCheckResponse.shiftedRegistrations.length > 0)"
+                     class="alert-modern alert-success">
+                    <i class="bi bi-check-circle"></i>
+                    <div>
+                        <strong>Termine verfügbar</strong><br>
+                        <small>Einige Termine können reserviert werden</small>
+                    </div>
+                </div>
+            </div>
         </div>
 
-    </div>
-
-    <div class="modal-footer">
-        <button type="button" class="btn btn-outline-secondary" (click)="close()">Abbrechen</button>
-        <button type="button" class="btn btn-outline-primary" (click)="submit()">
-            {{ isEditMode ? 'Aktualisieren' : 'OK' }}
-        </button>
+        <!-- Footer -->
+        <div class="modal-footer-modern">
+            <button type="button" class="btn-secondary-modern" (click)="close()">
+                Abbrechen
+            </button>
+            <button type="button" class="btn-primary-modern" (click)="submit()">
+                <i class="bi bi-check-lg"></i>
+                {{ isEditMode ? 'Aktualisieren' : 'Speichern' }}
+            </button>
+        </div>
     </div>
 </ng-template>
