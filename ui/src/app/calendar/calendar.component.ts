@@ -77,6 +77,19 @@ function userToColor(user: string): { primary: string, secondary: string } {
                 overflow: hidden;
             }
 
+            /* Calendar Day Hover Effect */
+            :host ::ng-deep .cal-day-cell:not(.cal-in-month) {
+                pointer-events: none;
+            }
+
+            :host ::ng-deep .cal-day-cell.cal-in-month:not(.cal-has-events) {
+                cursor: pointer;
+            }
+
+            :host ::ng-deep .cal-day-cell.cal-in-month:not(.cal-has-events):hover {
+                background-color: #f8f9fa !important;
+            }
+
             /* Header */
             .modal-header-modern {
                 padding: 20px 20px 16px;
@@ -599,11 +612,14 @@ export class CscComponent implements OnInit {
     }
 
     handleEvent(action: string, event: CalendarEvent): void {
-        this.eventInfoModalData = {event, action};
-        this.reservationDetailModal = this.modalService.open(this.eventModalContent, {size: "lg"});
+        this.openEditRegistrationDialog(event.meta.event);
     }
 
     dayClicked({date, events}: { date: Date; events: CalendarEvent[] }): void {
+        console.log("Day clicked. Date: " + date + ". Events: " + JSON.stringify(events))
+        if (events.length === 0) {
+            this.openRegistrationDialog(date)
+        } else
         if (isSameMonth(date, this.viewDate)) {
             this.activeDayIsOpen = !((isSameDay(this.viewDate, date) && this.activeDayIsOpen === true) ||
                 events.length === 0);
@@ -685,7 +701,7 @@ export class CscComponent implements OnInit {
     }
 
 
-    openRegistrationDialog(): void {
+    openRegistrationDialog(date?: Date): void {
         this.registration = {};
         this.submittedRegistration = {};
         this.conflicCheckResponse = {
@@ -699,21 +715,45 @@ export class CscComponent implements OnInit {
         this.submittedRepetitions = 1;
         this.conflictCheckResponseShown = false;
         this.isEditMode = false;
-        this.fromDate = NgbDate.from({year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate()});
-        this.toDate = NgbDate.from({year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate()});
+
+        // Use provided date or default to today
+        const targetDate = date || new Date();
+
+        this.fromDate = NgbDate.from({
+            year: targetDate.getFullYear(),
+            month: targetDate.getMonth() + 1,
+            day: targetDate.getDate()
+        });
+        this.toDate = NgbDate.from({
+            year: targetDate.getFullYear(),
+            month: targetDate.getMonth() + 1,
+            day: targetDate.getDate()
+        });
+
         this.registration.username = this.currentUser ? this.currentUser.username : this.cookieService.get("username");
-        this.registration.start = new Date();
-        this.registration.start.setMinutes(0);
-        this.registration.start.setSeconds(0);
-        this.registration.start.setHours(this.registration.start.getHours() + 1);
-        this.registration.end = new Date();
-        this.registration.end.setMinutes(0);
-        this.registration.end.setSeconds(0);
-        this.registration.end.setHours(this.registration.end.getHours() + 2);
+
+        this.registration.start = new Date(targetDate);
+        this.registration.end = new Date(targetDate);
+
+        if (date) {
+            // If a specific date was clicked, use 10:00-12:00
+            this.registration.start.setHours(10, 0, 0, 0);
+            this.registration.end.setHours(12, 0, 0, 0);
+        } else {
+            // If using button, use next hour + 1 hour duration (original behavior)
+            this.registration.start.setMinutes(0);
+            this.registration.start.setSeconds(0);
+            this.registration.start.setHours(this.registration.start.getHours() + 1);
+            this.registration.end.setMinutes(0);
+            this.registration.end.setSeconds(0);
+            this.registration.end.setHours(this.registration.end.getHours() + 2);
+        }
+
         this.timeFrom.hour = this.registration.start.getHours();
         this.timeFrom.minute = this.registration.start.getMinutes();
         this.timeTo.hour = this.registration.end.getHours();
         this.timeTo.minute = this.registration.end.getMinutes();
+
         this.newReservationModal = this.modalService.open(this.modalContent, {size: "lg"});
     }
 

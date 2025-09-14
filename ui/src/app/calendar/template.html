@@ -93,6 +93,7 @@
                 [activeDayIsOpen]="activeDayIsOpen"
                 (dayClicked)="dayClicked($event.day)"
                 (eventClicked)="handleEvent('Clicked', $event.event)"
+                (mwlClick)="dayClicked(day)"
                 [cellTemplate]="customCellTemplate"
         >
             <!--    (eventTimesChanged)="eventTimesChanged($event)"-->
