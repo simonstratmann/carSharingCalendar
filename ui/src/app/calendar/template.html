@@ -348,35 +348,24 @@
 
             <!-- Time Display -->
             <div class="time-display" *ngIf="registration.start && registration.end">
-                <i class="bi bi-clock"></i>
-                {{ registration.start | date: 'EEEE, d. MMMM y' : '' : 'de' }} <br>
-                <strong>{{ registration.start | date: 'HH:mm' }} - {{ registration.end | date: 'HH:mm' }}</strong>
+                <i class="bi bi-clock"></i><br/>
+                <div *ngIf="(registration.start | date: 'y-M-d') === (registration.end | date: 'y-M-d'); else multiDay">
+                    <!-- Same day registration -->
+                    {{ registration.start | date: 'EEEE, d. MMMM y' : '' : 'de' }} <br>
+                    <strong>{{ registration.start | date: 'HH:mm' }} - {{ registration.end | date: 'HH:mm' }}</strong>
+                </div>
+                <ng-template #multiDay>
+                    <!-- Multi-day registration -->
+                    <strong>Von:</strong> {{ registration.start | date: 'EEEE, d. MMMM y HH:mm' : '' : 'de' }} <br>
+                    <strong>Bis:</strong> {{ registration.end | date: 'EEEE, d. MMMM y HH:mm' : '' : 'de' }}
+                </ng-template>
             </div>
 
             <!-- Repetition (only for new) -->
             <div class="form-section" *ngIf="!isEditMode">
-                <label class="form-label-modern">Wiederholung</label>
-                <div class="repetition-selector">
-                    <button type="button" class="repetition-btn"
-                            [class.active]="repetitions === 1"
-                            (click)="repetitions = 1">
-                        Einmal
-                    </button>
-                    <button type="button" class="repetition-btn"
-                            [class.active]="repetitions === 2"
-                            (click)="repetitions = 2">
-                        2 Wochen
-                    </button>
-                    <button type="button" class="repetition-btn"
-                            [class.active]="repetitions === 4"
-                            (click)="repetitions = 4">
-                        4 Wochen
-                    </button>
-                </div>
-                <div class="mt-2" *ngIf="![1,2,4].includes(repetitions)">
-                    <input type="number" class="form-input-modern"
-                           [(ngModel)]="repetitions" min="1" placeholder="Anzahl Wochen" />
-                </div>
+                <label class="form-label-modern" for="repetitions">Wiederholung (Anzahl Wochen)</label>
+                <input type="number" id="repetitions" class="form-input-modern"
+                       [(ngModel)]="repetitions" min="1" max="52" placeholder="1 für einmal, 2 für 2 Wochen, etc." />
             </div>
 
             <!-- Notes -->
