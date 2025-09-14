@@ -289,19 +289,10 @@
                 <label class="form-label-modern">Wer fährt?</label>
                 <div class="person-selector">
                     <button type="button" class="person-btn"
-                            [class.active]="registration.username === 'Hilde'"
-                            (click)="registration.username = 'Hilde'">
-                        <i class="bi bi-person-fill"></i> Hilde
-                    </button>
-                    <button type="button" class="person-btn"
-                            [class.active]="registration.username === 'Kuni'"
-                            (click)="registration.username = 'Kuni'">
-                        <i class="bi bi-person-fill"></i> Kuni
-                    </button>
-                    <button type="button" class="person-btn"
-                            [class.active]="registration.username === 'Marianne'"
-                            (click)="registration.username = 'Marianne'">
-                        <i class="bi bi-person-fill"></i> Marianne
+                            *ngFor="let user of groupUsers"
+                            [class.active]="registration.username === user"
+                            (click)="registration.username = user">
+                        <i class="bi bi-person-fill"></i> {{ user }}
                     </button>
                 </div>
             </div>

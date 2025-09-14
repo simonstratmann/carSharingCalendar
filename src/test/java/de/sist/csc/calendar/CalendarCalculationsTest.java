@@ -12,6 +12,7 @@ import java.io.File;
 import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.Month;
+import java.time.ZoneOffset;
 import java.util.Arrays;
 import java.util.Collections;
 
@@ -88,11 +89,11 @@ class CalendarCalculationsTest {
 
 
     private static Registration getRegistration(int fromDay, int fromHour, int toDay, int toHour, String title, String user) {
-        return new Registration(1L, getLocalDateTime(fromDay, fromHour), getLocalDateTime(toDay, toHour), user, title, "text");
+        return new Registration(1L, getLocalDateTime(fromDay, fromHour), getLocalDateTime(toDay, toHour), user, title, "text", "group");
     }
 
     private static Instant getLocalDateTime(int dayOfMonth, int hour) {
-        return Instant.from(LocalDateTime.of(2022, Month.JUNE, dayOfMonth, hour, 0));
+        return LocalDateTime.of(2022, Month.JUNE, dayOfMonth, hour, 0).toInstant(ZoneOffset.UTC);
     }
 
     @Test

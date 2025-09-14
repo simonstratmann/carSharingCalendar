@@ -4,6 +4,8 @@ import de.sist.csc.calendar.Calendar;
 import de.sist.csc.calendar.Registration;
 import de.sist.csc.config.UserGroupConfiguration;
 import de.sist.csc.web.base.Response;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -11,6 +13,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -66,6 +69,37 @@ public class CalendarWeb {
     public ConflictCheckResponse checkForConflicting(@RequestBody Registration registration, @RequestParam Integer repetitions) throws Exception {
         String userGroup = getCurrentUserGroup();
         return conflictCheck.checkForConflictingInGroup(registration, repetitions, userGroup);
+    }
+
+    @GetMapping(value = "/api/currentUser", produces = MediaType.APPLICATION_JSON_VALUE)
+    public CurrentUserResponse getCurrentUser() {
+        String username = getCurrentUsername();
+        String group = getCurrentUserGroup();
+        return new CurrentUserResponse(username, group);
+    }
+
+    @GetMapping(value = "/api/groupUsers", produces = MediaType.APPLICATION_JSON_VALUE)
+    public List<String> getGroupUsers() {
+        String currentGroup = getCurrentUserGroup();
+        List<String> groupUsers = new ArrayList<>();
+
+        for (UserGroupConfiguration.UserGroup group : userGroupConfiguration.getGroups()) {
+            if (group.getName().equals(currentGroup)) {
+                for (UserGroupConfiguration.User user : group.getUsers()) {
+                    groupUsers.add(user.getUsername());
+                }
+                break;
+            }
+        }
+
+        return groupUsers;
+    }
+
+    @Data
+    @AllArgsConstructor
+    public static class CurrentUserResponse {
+        private String username;
+        private String group;
     }
 
     private String getCurrentUserGroup() {

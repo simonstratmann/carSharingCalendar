@@ -474,7 +474,21 @@ function CscComponent_ng_template_46_Template(rf, ctx) { if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" ", date_r52.day, " ");
 } }
-function CscComponent_ng_template_48_div_42_div_3_Template(rf, ctx) { if (rf & 1) {
+function CscComponent_ng_template_48_button_13_Template(rf, ctx) { if (rf & 1) {
+    const _r67 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵgetCurrentView"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "button", 109);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("click", function CscComponent_ng_template_48_button_13_Template_button_click_0_listener() { const restoredCtx = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r67); const user_r65 = restoredCtx.$implicit; const ctx_r66 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](2); return ctx_r66.registration.username = user_r65; });
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](1, "i", 110);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
+} if (rf & 2) {
+    const user_r65 = ctx.$implicit;
+    const ctx_r58 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵclassProp"]("active", ctx_r58.registration.username === user_r65);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" ", user_r65, " ");
+} }
+function CscComponent_ng_template_48_div_34_div_3_Template(rf, ctx) { if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](1);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipe"](2, "date");
@@ -485,13 +499,13 @@ function CscComponent_ng_template_48_div_42_div_3_Template(rf, ctx) { if (rf & 1
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipe"](7, "date");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()();
 } if (rf & 2) {
-    const ctx_r64 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](3);
+    const ctx_r68 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](3);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" ", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind4"](2, 3, ctx_r64.registration.start, "EEEE, d. MMMM y", "", "de"), " ");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" ", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind4"](2, 3, ctx_r68.registration.start, "EEEE, d. MMMM y", "", "de"), " ");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](4);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate2"]("", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind2"](6, 8, ctx_r64.registration.start, "HH:mm"), " - ", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind2"](7, 11, ctx_r64.registration.end, "HH:mm"), "");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate2"]("", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind2"](6, 8, ctx_r68.registration.start, "HH:mm"), " - ", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind2"](7, 11, ctx_r68.registration.end, "HH:mm"), "");
 } }
-function CscComponent_ng_template_48_div_42_ng_template_6_Template(rf, ctx) { if (rf & 1) {
+function CscComponent_ng_template_48_div_34_ng_template_6_Template(rf, ctx) { if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "strong");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](1, "Von:");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
@@ -504,42 +518,42 @@ function CscComponent_ng_template_48_div_42_ng_template_6_Template(rf, ctx) { if
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](7);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipe"](8, "date");
 } if (rf & 2) {
-    const ctx_r66 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](3);
+    const ctx_r70 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](3);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" ", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind4"](3, 2, ctx_r66.registration.start, "EEEE, d. MMMM y HH:mm", "", "de"), " ");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" ", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind4"](3, 2, ctx_r70.registration.start, "EEEE, d. MMMM y HH:mm", "", "de"), " ");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](5);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" ", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind4"](8, 7, ctx_r66.registration.end, "EEEE, d. MMMM y HH:mm", "", "de"), " ");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" ", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind4"](8, 7, ctx_r70.registration.end, "EEEE, d. MMMM y HH:mm", "", "de"), " ");
 } }
-function CscComponent_ng_template_48_div_42_Template(rf, ctx) { if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div", 110);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](1, "i", 111)(2, "br");
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](3, CscComponent_ng_template_48_div_42_div_3_Template, 8, 14, "div", 15);
+function CscComponent_ng_template_48_div_34_Template(rf, ctx) { if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div", 111);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](1, "i", 112)(2, "br");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](3, CscComponent_ng_template_48_div_34_div_3_Template, 8, 14, "div", 15);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipe"](4, "date");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipe"](5, "date");
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](6, CscComponent_ng_template_48_div_42_ng_template_6_Template, 9, 12, "ng-template", null, 112, _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplateRefExtractor"]);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](6, CscComponent_ng_template_48_div_34_ng_template_6_Template, 9, 12, "ng-template", null, 113, _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplateRefExtractor"]);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
 } if (rf & 2) {
-    const _r65 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵreference"](7);
-    const ctx_r59 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵproperty"]("ngIf", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind2"](4, 2, ctx_r59.registration.start, "y-M-d") === _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind2"](5, 5, ctx_r59.registration.end, "y-M-d"))("ngIfElse", _r65);
-} }
-function CscComponent_ng_template_48_div_43_Template(rf, ctx) { if (rf & 1) {
-    const _r68 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵgetCurrentView"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div", 82)(1, "label", 113);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](2, "Wiederholung (Anzahl Wochen)");
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](3, "input", 114);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("ngModelChange", function CscComponent_ng_template_48_div_43_Template_input_ngModelChange_3_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r68); const ctx_r67 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](2); return ctx_r67.repetitions = $event; });
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()();
-} if (rf & 2) {
+    const _r69 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵreference"](7);
     const ctx_r60 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](2);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵproperty"]("ngModel", ctx_r60.repetitions);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵproperty"]("ngIf", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind2"](4, 2, ctx_r60.registration.start, "y-M-d") === _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind2"](5, 5, ctx_r60.registration.end, "y-M-d"))("ngIfElse", _r69);
 } }
-function CscComponent_ng_template_48_div_49_Template(rf, ctx) { if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div", 115);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](1, "i", 116);
+function CscComponent_ng_template_48_div_35_Template(rf, ctx) { if (rf & 1) {
+    const _r72 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵgetCurrentView"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div", 82)(1, "label", 114);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](2, "Wiederholung (Anzahl Wochen)");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](3, "input", 115);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("ngModelChange", function CscComponent_ng_template_48_div_35_Template_input_ngModelChange_3_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r72); const ctx_r71 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](2); return ctx_r71.repetitions = $event; });
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()();
+} if (rf & 2) {
+    const ctx_r61 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵproperty"]("ngModel", ctx_r61.repetitions);
+} }
+function CscComponent_ng_template_48_div_41_Template(rf, ctx) { if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div", 116);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](1, "i", 117);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](2, "div")(3, "strong");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](4, "Zeit wurde angepasst");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
@@ -548,9 +562,9 @@ function CscComponent_ng_template_48_div_49_Template(rf, ctx) { if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](7, "\u00DCberschneidung mit anderen Terminen vermieden");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()()();
 } }
-function CscComponent_ng_template_48_div_50_Template(rf, ctx) { if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div", 117);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](1, "i", 118);
+function CscComponent_ng_template_48_div_42_Template(rf, ctx) { if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div", 118);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](1, "i", 119);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](2, "div")(3, "strong");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](4, "Konflikt gefunden");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
@@ -559,9 +573,9 @@ function CscComponent_ng_template_48_div_50_Template(rf, ctx) { if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](7, "Zeit ist bereits belegt");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()()();
 } }
-function CscComponent_ng_template_48_div_51_Template(rf, ctx) { if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div", 119);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](1, "i", 120);
+function CscComponent_ng_template_48_div_43_Template(rf, ctx) { if (rf & 1) {
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div", 120);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](1, "i", 121);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](2, "div")(3, "strong");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](4, "Termine verf\u00FCgbar");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
@@ -571,80 +585,68 @@ function CscComponent_ng_template_48_div_51_Template(rf, ctx) { if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()()();
 } }
 function CscComponent_ng_template_48_Template(rf, ctx) { if (rf & 1) {
-    const _r70 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵgetCurrentView"]();
+    const _r74 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵgetCurrentView"]();
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div", 74)(1, "div", 75)(2, "h3", 76);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](3);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](4, "button", 77);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("click", function CscComponent_ng_template_48_Template_button_click_4_listener() { const restoredCtx = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const close_r57 = restoredCtx.close; return close_r57(); });
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("click", function CscComponent_ng_template_48_Template_button_click_4_listener() { const restoredCtx = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r74); const close_r57 = restoredCtx.close; return close_r57(); });
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](5, "i", 78);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()();
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](6, "div", 79)(7, "div", 80)(8, "app-mp3-recorder", 81);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("recordingFinished", function CscComponent_ng_template_48_Template_app_mp3_recorder_recordingFinished_8_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r71 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r71.onVoiceCommand($event); });
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("recordingFinished", function CscComponent_ng_template_48_Template_app_mp3_recorder_recordingFinished_8_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r74); const ctx_r75 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r75.onVoiceCommand($event); });
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()();
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](9, "div", 82)(10, "label", 83);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](11, "Wer f\u00E4hrt?");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](12, "div", 84)(13, "button", 85);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("click", function CscComponent_ng_template_48_Template_button_click_13_listener() { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r72 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r72.registration.username = "Hilde"; });
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](14, "i", 86);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](15, " Hilde ");
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](16, "button", 85);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("click", function CscComponent_ng_template_48_Template_button_click_16_listener() { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r73 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r73.registration.username = "Kuni"; });
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](17, "i", 86);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](18, " Kuni ");
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](19, "button", 85);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("click", function CscComponent_ng_template_48_Template_button_click_19_listener() { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r74 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r74.registration.username = "Marianne"; });
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](20, "i", 86);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](21, " Marianne ");
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](22, "div", 82)(23, "label", 87);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](24, "Zweck (optional)");
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](25, "input", 88);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("ngModelChange", function CscComponent_ng_template_48_Template_input_ngModelChange_25_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r75 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r75.registration.title = $event; });
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](12, "div", 84);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](13, CscComponent_ng_template_48_button_13_Template, 3, 3, "button", 85);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](26, "div", 82)(27, "label", 83);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](28, "Datum w\u00E4hlen");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](14, "div", 82)(15, "label", 86);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](16, "Zweck (optional)");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](29, "div", 89)(30, "ngb-datepicker", 90, 91);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("dateSelect", function CscComponent_ng_template_48_Template_ngb_datepicker_dateSelect_30_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r76 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r76.onDateSelection($event); })("ngModelChange", function CscComponent_ng_template_48_Template_ngb_datepicker_ngModelChange_30_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r77 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r77.date = $event; });
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](32, "div", 82)(33, "label", 83);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](34, "Uhrzeit");
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](35, "div", 92)(36, "div", 93)(37, "ngb-timepicker", 94);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("ngModelChange", function CscComponent_ng_template_48_Template_ngb_timepicker_ngModelChange_37_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r78 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r78.timeFrom = $event; })("ngModelChange", function CscComponent_ng_template_48_Template_ngb_timepicker_ngModelChange_37_listener() { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r79 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r79.onTimeChange(); });
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](17, "input", 87);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("ngModelChange", function CscComponent_ng_template_48_Template_input_ngModelChange_17_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r74); const ctx_r76 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r76.registration.title = $event; });
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](38, "div", 95);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](39, "i", 96);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](18, "div", 82)(19, "label", 83);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](20, "Datum w\u00E4hlen");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](40, "div", 93)(41, "ngb-timepicker", 97);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("ngModelChange", function CscComponent_ng_template_48_Template_ngb_timepicker_ngModelChange_41_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r80 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r80.timeTo = $event; })("ngModelChange", function CscComponent_ng_template_48_Template_ngb_timepicker_ngModelChange_41_listener() { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r81 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r81.onTimeChange(); });
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](21, "div", 88)(22, "ngb-datepicker", 89, 90);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("dateSelect", function CscComponent_ng_template_48_Template_ngb_datepicker_dateSelect_22_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r74); const ctx_r77 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r77.onDateSelection($event); })("ngModelChange", function CscComponent_ng_template_48_Template_ngb_datepicker_ngModelChange_22_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r74); const ctx_r78 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r78.date = $event; });
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](24, "div", 82)(25, "label", 83);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](26, "Uhrzeit");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](27, "div", 91)(28, "div", 92)(29, "ngb-timepicker", 93);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("ngModelChange", function CscComponent_ng_template_48_Template_ngb_timepicker_ngModelChange_29_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r74); const ctx_r79 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r79.timeFrom = $event; })("ngModelChange", function CscComponent_ng_template_48_Template_ngb_timepicker_ngModelChange_29_listener() { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r74); const ctx_r80 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r80.onTimeChange(); });
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](30, "div", 94);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](31, "i", 95);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](32, "div", 92)(33, "ngb-timepicker", 96);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("ngModelChange", function CscComponent_ng_template_48_Template_ngb_timepicker_ngModelChange_33_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r74); const ctx_r81 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r81.timeTo = $event; })("ngModelChange", function CscComponent_ng_template_48_Template_ngb_timepicker_ngModelChange_33_listener() { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r74); const ctx_r82 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r82.onTimeChange(); });
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()()()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](42, CscComponent_ng_template_48_div_42_Template, 8, 8, "div", 98);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](43, CscComponent_ng_template_48_div_43_Template, 4, 1, "div", 99);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](44, "div", 82)(45, "label", 100);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](46, "Notizen (optional)");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](34, CscComponent_ng_template_48_div_34_Template, 8, 8, "div", 97);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](35, CscComponent_ng_template_48_div_35_Template, 4, 1, "div", 98);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](36, "div", 82)(37, "label", 99);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](38, "Notizen (optional)");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](47, "textarea", 101);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("ngModelChange", function CscComponent_ng_template_48_Template_textarea_ngModelChange_47_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r82 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r82.registration.text = $event; });
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](39, "textarea", 100);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("ngModelChange", function CscComponent_ng_template_48_Template_textarea_ngModelChange_39_listener($event) { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r74); const ctx_r83 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r83.registration.text = $event; });
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](48, "div", 102);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](49, CscComponent_ng_template_48_div_49_Template, 8, 0, "div", 103);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](50, CscComponent_ng_template_48_div_50_Template, 8, 0, "div", 104);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](51, CscComponent_ng_template_48_div_51_Template, 8, 0, "div", 105);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](40, "div", 101);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](41, CscComponent_ng_template_48_div_41_Template, 8, 0, "div", 102);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](42, CscComponent_ng_template_48_div_42_Template, 8, 0, "div", 103);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](43, CscComponent_ng_template_48_div_43_Template, 8, 0, "div", 104);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](52, "div", 106)(53, "button", 107);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("click", function CscComponent_ng_template_48_Template_button_click_53_listener() { const restoredCtx = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const close_r57 = restoredCtx.close; return close_r57(); });
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](54, " Abbrechen ");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](44, "div", 105)(45, "button", 106);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("click", function CscComponent_ng_template_48_Template_button_click_45_listener() { const restoredCtx = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r74); const close_r57 = restoredCtx.close; return close_r57(); });
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](46, " Abbrechen ");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](55, "button", 108);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("click", function CscComponent_ng_template_48_Template_button_click_55_listener() { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r70); const ctx_r84 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r84.submit(); });
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](56, "i", 109);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](57);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](47, "button", 107);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("click", function CscComponent_ng_template_48_Template_button_click_47_listener() { _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵrestoreView"](_r74); const ctx_r85 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](); return ctx_r85.submit(); });
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelement"](48, "i", 108);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtext"](49);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()()();
 } if (rf & 2) {
     const ctx_r16 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"]();
@@ -654,12 +656,8 @@ function CscComponent_ng_template_48_Template(rf, ctx) { if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](5);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵproperty"]("assistantState", ctx_r16.assistantState);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](5);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵclassProp"]("active", ctx_r16.registration.username === "Hilde");
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵclassProp"]("active", ctx_r16.registration.username === "Kuni");
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵclassProp"]("active", ctx_r16.registration.username === "Marianne");
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](6);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵproperty"]("ngForOf", ctx_r16.groupUsers);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](4);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵproperty"]("ngModel", ctx_r16.registration.title);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](5);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵproperty"]("ngModel", ctx_r16.date)("displayMonths", 1)("dayTemplate", _r13);
@@ -701,18 +699,15 @@ const colors = {
     },
 };
 function userToColor(user) {
-    if (user === "Hilde") {
-        return colors.blue;
+    // Use a simple hash function to consistently assign colors to users
+    const colorOptions = [colors.blue, colors.yellow, colors.red];
+    let hash = 0;
+    for (let i = 0; i < user.length; i++) {
+        hash = ((hash << 5) - hash) + user.charCodeAt(i);
+        hash = hash & hash; // Convert to 32bit integer
     }
-    else if (user === "Kuni") {
-        return colors.yellow;
-    }
-    else if (user === "Marianne") {
-        return colors.red;
-    }
-    else {
-        return colors.black;
-    }
+    const index = Math.abs(hash) % colorOptions.length;
+    return colorOptions[index] || colors.black;
 }
 class CscComponent {
     constructor(modalService, http, logger, changeDetection, toastService, cookieService, ngZone) {
@@ -738,6 +733,8 @@ class CscComponent {
         this.registration = {};
         this.submittedRegistration = {};
         this.repetitions = 1;
+        this.currentUser = null;
+        this.groupUsers = [];
         this.submittedRepetitions = 1;
         this.isEditMode = false;
         this.actions = [
@@ -761,6 +758,8 @@ class CscComponent {
         (0,_angular_common__WEBPACK_IMPORTED_MODULE_7__.registerLocaleData)(_angular_common_locales_de__WEBPACK_IMPORTED_MODULE_0__["default"], "de-DE", _angular_common_locales_extra_de__WEBPACK_IMPORTED_MODULE_1__["default"]);
     }
     ngOnInit() {
+        this.fetchCurrentUser();
+        this.fetchGroupUsers();
         this.fetchEvents();
         this.assistantState = "INACTIVE";
     }
@@ -774,6 +773,18 @@ class CscComponent {
                 events.length === 0);
             this.viewDate = date;
         }
+    }
+    fetchCurrentUser() {
+        this.http.get("/api/currentUser").subscribe((user) => {
+            this.currentUser = user;
+            this.logger.info("Current user:", user);
+        });
+    }
+    fetchGroupUsers() {
+        this.http.get("/api/groupUsers").subscribe((users) => {
+            this.groupUsers = users;
+            this.logger.info("Group users:", users);
+        });
     }
     fetchEvents() {
         this.logger.info("Loading registrations");
@@ -842,7 +853,7 @@ class CscComponent {
         this.isEditMode = false;
         this.fromDate = _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_10__.NgbDate.from({ year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate() });
         this.toDate = _ng_bootstrap_ng_bootstrap__WEBPACK_IMPORTED_MODULE_10__.NgbDate.from({ year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate() });
-        this.registration.username = this.cookieService.get("username");
+        this.registration.username = this.currentUser ? this.currentUser.username : this.cookieService.get("username");
         this.registration.start = new Date();
         this.registration.start.setMinutes(0);
         this.registration.start.setSeconds(0);
@@ -1092,7 +1103,7 @@ CscComponent.ɵcmp = /*@__PURE__*/ _angular_core__WEBPACK_IMPORTED_MODULE_4__["�
         let _t;
         _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵqueryRefresh"](_t = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵloadQuery"]()) && (ctx.eventModalContent = _t.first);
         _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵqueryRefresh"](_t = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵloadQuery"]()) && (ctx.modalContent = _t.first);
-    } }, decls: 50, vars: 24, consts: [[1, "calendar-container"], [1, "row", "text-center", "mb-3", "mx-0"], [1, "col-12", "col-md-4", "mb-2", "mb-md-0", "px-1"], ["role", "group", 1, "btn-group", "btn-group-sm", "w-100"], ["mwlCalendarPreviousView", "", 1, "btn", "btn-primary", "btn-sm", "flex-fill", 3, "view", "viewDate", "viewDateChange"], ["class", "d-none d-md-inline ms-1", 4, "ngIf"], ["mwlCalendarToday", "", 1, "btn", "btn-outline-secondary", "btn-sm", "flex-fill", 3, "viewDate", "viewDateChange"], ["mwlCalendarNextView", "", 1, "btn", "btn-primary", "btn-sm", "flex-fill", 3, "view", "viewDate", "viewDateChange"], ["class", "d-none d-md-inline me-1", 4, "ngIf"], [1, "mb-0", "text-truncate"], [1, "col-12", "col-md-4", "px-1"], [1, "btn", "btn-outline-primary", "btn-sm", "flex-fill", 3, "click"], [1, "d-md-none"], [1, "d-none", "d-md-inline"], ["loading", ""], [4, "ngIf", "ngIfElse"], ["eventModalContent", ""], ["customCellTemplate", ""], ["dateRangeTemplate", ""], ["newRegistrationModalContent", ""], [1, "d-none", "d-md-inline", "ms-1"], [1, "d-none", "d-md-inline", "me-1"], [1, "text-center"], [1, "fas", "fa-spin", "fa-spinner", "fa-5x"], [3, "ngSwitch"], ["locale", "de-DE", 3, "viewDate", "events", "refresh", "activeDayIsOpen", "cellTemplate", "dayClicked", "eventClicked", 4, "ngSwitchCase"], ["locale", "de-DE", "dayStartHour", "6", "dayEndHour", "23", 3, "viewDate", "events", "refresh", "eventClicked", 4, "ngSwitchCase"], [1, "d-flex", "flex-column", "flex-sm-row", "justify-content-between", "align-items-center", "mb-3"], [1, "mb-2", "mb-sm-0"], [1, "btn", "btn-primary", "btn-sm", 3, "click"], [1, "bi", "bi-plus-circle", "me-1"], [1, "d-none", "d-sm-inline"], [1, "d-sm-none"], [1, "d-none", "d-lg-block"], [1, "table-responsive"], [1, "table", "table-bordered", "table-sm"], [1, "table-light"], [2, "width", "15%"], [2, "width", "40%"], [4, "ngFor", "ngForOf"], [1, "d-lg-none"], ["class", "card mb-3 shadow-sm", 4, "ngFor", "ngForOf"], ["locale", "de-DE", 3, "viewDate", "events", "refresh", "activeDayIsOpen", "cellTemplate", "dayClicked", "eventClicked"], ["locale", "de-DE", "dayStartHour", "6", "dayEndHour", "23", 3, "viewDate", "events", "refresh", "eventClicked"], ["role", "group", 1, "btn-group", "btn-group-sm"], ["title", "Bearbeiten", 1, "btn", "btn-outline-primary", "btn-sm", 3, "click"], [1, "bi", "bi-pencil"], ["title", "L\u00F6schen", 1, "btn", "btn-outline-danger", "btn-sm", 3, "click"], [1, "bi", "bi-trash"], [1, "card", "mb-3", "shadow-sm"], [1, "card-body"], [1, "row"], [1, "col-12"], [1, "card-title", "mb-1"], [1, "bi", "bi-person-fill", "text-primary", "me-1"], [1, "card-text", "mb-2"], [1, "text-muted", "small", "mb-3"], [1, "bi", "bi-clock", "me-1"], [1, "d-flex", "gap-2"], [1, "btn", "btn-primary", "btn-sm", "flex-fill", 3, "click"], [1, "bi", "bi-pencil", "me-1"], [1, "btn", "btn-danger", "btn-sm", 3, "click"], [1, "modal-body"], [1, "modal-footer"], ["type", "button", 1, "btn", "btn-primary", 3, "click"], ["type", "button", 1, "btn", "btn-danger", 3, "click"], ["type", "button", 1, "btn", "btn-outline-primary", 3, "click"], [2, "height", "100%", 3, "ngStyle"], [1, "cal-cell-top"], ["class", "cal-day-badge", 4, "ngIf"], [1, "cal-day-number"], [4, "ngIf"], [1, "cal-day-badge"], [1, "custom-day", 3, "mouseenter", "mouseleave"], [1, "modern-modal"], [1, "modal-header-modern"], [1, "modal-title-modern"], ["type", "button", 1, "btn-close-modern", 3, "click"], [1, "bi", "bi-x-lg"], [1, "modal-body-modern"], [1, "mb-4"], [3, "assistantState", "recordingFinished"], [1, "form-section"], [1, "form-label-modern"], [1, "person-selector"], ["type", "button", 1, "person-btn", 3, "click"], [1, "bi", "bi-person-fill"], ["for", "title", 1, "form-label-modern"], ["type", "text", "id", "title", "placeholder", "z.B. Einkaufen, Arzt, ...", 1, "form-input-modern", 3, "ngModel", "ngModelChange"], [1, "date-container"], ["outsideDays", "hidden", "name", "range", 3, "ngModel", "displayMonths", "dayTemplate", "dateSelect", "ngModelChange"], ["dp", ""], [1, "time-section"], [1, "time-input-group"], ["name", "timeFrom", 3, "ngModel", "minuteStep", "size", "ngModelChange"], [1, "time-separator"], [1, "bi", "bi-arrow-right"], ["name", "timeTo", 3, "ngModel", "minuteStep", "size", "ngModelChange"], ["class", "time-display", 4, "ngIf"], ["class", "form-section", 4, "ngIf"], ["for", "notes", 1, "form-label-modern"], ["id", "notes", "placeholder", "Weitere Informationen...", 1, "form-textarea-modern", 3, "ngModel", "ngModelChange"], [1, "conflict-alerts"], ["class", "alert-modern alert-warning", 4, "ngIf"], ["class", "alert-modern alert-danger", 4, "ngIf"], ["class", "alert-modern alert-success", 4, "ngIf"], [1, "modal-footer-modern"], ["type", "button", 1, "btn-secondary-modern", 3, "click"], ["type", "button", 1, "btn-primary-modern", 3, "click"], [1, "bi", "bi-check-lg"], [1, "time-display"], [1, "bi", "bi-clock"], ["multiDay", ""], ["for", "repetitions", 1, "form-label-modern"], ["type", "number", "id", "repetitions", "min", "1", "max", "52", "placeholder", "1 f\u00FCr einmal, 2 f\u00FCr 2 Wochen, etc.", 1, "form-input-modern", 3, "ngModel", "ngModelChange"], [1, "alert-modern", "alert-warning"], [1, "bi", "bi-exclamation-triangle"], [1, "alert-modern", "alert-danger"], [1, "bi", "bi-x-circle"], [1, "alert-modern", "alert-success"], [1, "bi", "bi-check-circle"]], template: function CscComponent_Template(rf, ctx) { if (rf & 1) {
+    } }, decls: 50, vars: 24, consts: [[1, "calendar-container"], [1, "row", "text-center", "mb-3", "mx-0"], [1, "col-12", "col-md-4", "mb-2", "mb-md-0", "px-1"], ["role", "group", 1, "btn-group", "btn-group-sm", "w-100"], ["mwlCalendarPreviousView", "", 1, "btn", "btn-primary", "btn-sm", "flex-fill", 3, "view", "viewDate", "viewDateChange"], ["class", "d-none d-md-inline ms-1", 4, "ngIf"], ["mwlCalendarToday", "", 1, "btn", "btn-outline-secondary", "btn-sm", "flex-fill", 3, "viewDate", "viewDateChange"], ["mwlCalendarNextView", "", 1, "btn", "btn-primary", "btn-sm", "flex-fill", 3, "view", "viewDate", "viewDateChange"], ["class", "d-none d-md-inline me-1", 4, "ngIf"], [1, "mb-0", "text-truncate"], [1, "col-12", "col-md-4", "px-1"], [1, "btn", "btn-outline-primary", "btn-sm", "flex-fill", 3, "click"], [1, "d-md-none"], [1, "d-none", "d-md-inline"], ["loading", ""], [4, "ngIf", "ngIfElse"], ["eventModalContent", ""], ["customCellTemplate", ""], ["dateRangeTemplate", ""], ["newRegistrationModalContent", ""], [1, "d-none", "d-md-inline", "ms-1"], [1, "d-none", "d-md-inline", "me-1"], [1, "text-center"], [1, "fas", "fa-spin", "fa-spinner", "fa-5x"], [3, "ngSwitch"], ["locale", "de-DE", 3, "viewDate", "events", "refresh", "activeDayIsOpen", "cellTemplate", "dayClicked", "eventClicked", 4, "ngSwitchCase"], ["locale", "de-DE", "dayStartHour", "6", "dayEndHour", "23", 3, "viewDate", "events", "refresh", "eventClicked", 4, "ngSwitchCase"], [1, "d-flex", "flex-column", "flex-sm-row", "justify-content-between", "align-items-center", "mb-3"], [1, "mb-2", "mb-sm-0"], [1, "btn", "btn-primary", "btn-sm", 3, "click"], [1, "bi", "bi-plus-circle", "me-1"], [1, "d-none", "d-sm-inline"], [1, "d-sm-none"], [1, "d-none", "d-lg-block"], [1, "table-responsive"], [1, "table", "table-bordered", "table-sm"], [1, "table-light"], [2, "width", "15%"], [2, "width", "40%"], [4, "ngFor", "ngForOf"], [1, "d-lg-none"], ["class", "card mb-3 shadow-sm", 4, "ngFor", "ngForOf"], ["locale", "de-DE", 3, "viewDate", "events", "refresh", "activeDayIsOpen", "cellTemplate", "dayClicked", "eventClicked"], ["locale", "de-DE", "dayStartHour", "6", "dayEndHour", "23", 3, "viewDate", "events", "refresh", "eventClicked"], ["role", "group", 1, "btn-group", "btn-group-sm"], ["title", "Bearbeiten", 1, "btn", "btn-outline-primary", "btn-sm", 3, "click"], [1, "bi", "bi-pencil"], ["title", "L\u00F6schen", 1, "btn", "btn-outline-danger", "btn-sm", 3, "click"], [1, "bi", "bi-trash"], [1, "card", "mb-3", "shadow-sm"], [1, "card-body"], [1, "row"], [1, "col-12"], [1, "card-title", "mb-1"], [1, "bi", "bi-person-fill", "text-primary", "me-1"], [1, "card-text", "mb-2"], [1, "text-muted", "small", "mb-3"], [1, "bi", "bi-clock", "me-1"], [1, "d-flex", "gap-2"], [1, "btn", "btn-primary", "btn-sm", "flex-fill", 3, "click"], [1, "bi", "bi-pencil", "me-1"], [1, "btn", "btn-danger", "btn-sm", 3, "click"], [1, "modal-body"], [1, "modal-footer"], ["type", "button", 1, "btn", "btn-primary", 3, "click"], ["type", "button", 1, "btn", "btn-danger", 3, "click"], ["type", "button", 1, "btn", "btn-outline-primary", 3, "click"], [2, "height", "100%", 3, "ngStyle"], [1, "cal-cell-top"], ["class", "cal-day-badge", 4, "ngIf"], [1, "cal-day-number"], [4, "ngIf"], [1, "cal-day-badge"], [1, "custom-day", 3, "mouseenter", "mouseleave"], [1, "modern-modal"], [1, "modal-header-modern"], [1, "modal-title-modern"], ["type", "button", 1, "btn-close-modern", 3, "click"], [1, "bi", "bi-x-lg"], [1, "modal-body-modern"], [1, "mb-4"], [3, "assistantState", "recordingFinished"], [1, "form-section"], [1, "form-label-modern"], [1, "person-selector"], ["type", "button", "class", "person-btn", 3, "active", "click", 4, "ngFor", "ngForOf"], ["for", "title", 1, "form-label-modern"], ["type", "text", "id", "title", "placeholder", "z.B. Einkaufen, Arzt, ...", 1, "form-input-modern", 3, "ngModel", "ngModelChange"], [1, "date-container"], ["outsideDays", "hidden", "name", "range", 3, "ngModel", "displayMonths", "dayTemplate", "dateSelect", "ngModelChange"], ["dp", ""], [1, "time-section"], [1, "time-input-group"], ["name", "timeFrom", 3, "ngModel", "minuteStep", "size", "ngModelChange"], [1, "time-separator"], [1, "bi", "bi-arrow-right"], ["name", "timeTo", 3, "ngModel", "minuteStep", "size", "ngModelChange"], ["class", "time-display", 4, "ngIf"], ["class", "form-section", 4, "ngIf"], ["for", "notes", 1, "form-label-modern"], ["id", "notes", "placeholder", "Weitere Informationen...", 1, "form-textarea-modern", 3, "ngModel", "ngModelChange"], [1, "conflict-alerts"], ["class", "alert-modern alert-warning", 4, "ngIf"], ["class", "alert-modern alert-danger", 4, "ngIf"], ["class", "alert-modern alert-success", 4, "ngIf"], [1, "modal-footer-modern"], ["type", "button", 1, "btn-secondary-modern", 3, "click"], ["type", "button", 1, "btn-primary-modern", 3, "click"], [1, "bi", "bi-check-lg"], ["type", "button", 1, "person-btn", 3, "click"], [1, "bi", "bi-person-fill"], [1, "time-display"], [1, "bi", "bi-clock"], ["multiDay", ""], ["for", "repetitions", 1, "form-label-modern"], ["type", "number", "id", "repetitions", "min", "1", "max", "52", "placeholder", "1 f\u00FCr einmal, 2 f\u00FCr 2 Wochen, etc.", 1, "form-input-modern", 3, "ngModel", "ngModelChange"], [1, "alert-modern", "alert-warning"], [1, "bi", "bi-exclamation-triangle"], [1, "alert-modern", "alert-danger"], [1, "bi", "bi-x-circle"], [1, "alert-modern", "alert-success"], [1, "bi", "bi-check-circle"]], template: function CscComponent_Template(rf, ctx) { if (rf & 1) {
         _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div", 0)(1, "div", 1)(2, "div", 2)(3, "div", 3)(4, "button", 4);
         _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵlistener"]("viewDateChange", function CscComponent_Template_button_viewDateChange_4_listener($event) { return ctx.viewDate = $event; })("viewDateChange", function CscComponent_Template_button_viewDateChange_4_listener() { return ctx.closeOpenMonthViewDay(); });
         _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](5, "span");
@@ -1147,7 +1158,7 @@ CscComponent.ɵcmp = /*@__PURE__*/ _angular_core__WEBPACK_IMPORTED_MODULE_4__["�
         _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](42, CscComponent_ng_template_42_Template, 21, 11, "ng-template", null, 16, _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplateRefExtractor"]);
         _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](44, CscComponent_ng_template_44_Template, 9, 13, "ng-template", null, 17, _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplateRefExtractor"]);
         _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](46, CscComponent_ng_template_46_Template, 2, 7, "ng-template", null, 18, _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplateRefExtractor"]);
-        _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](48, CscComponent_ng_template_48_Template, 58, 25, "ng-template", null, 19, _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplateRefExtractor"]);
+        _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplate"](48, CscComponent_ng_template_48_Template, 50, 20, "ng-template", null, 19, _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtemplateRefExtractor"]);
     } if (rf & 2) {
         const _r6 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵreference"](40);
         _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](4);

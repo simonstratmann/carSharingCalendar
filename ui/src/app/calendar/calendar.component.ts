@@ -49,15 +49,15 @@ interface Style {
 
 
 function userToColor(user: string): { primary: string, secondary: string } {
-    if (user === "Hilde") {
-        return colors.blue;
-    } else if (user === "Kuni") {
-        return colors.yellow
-    } else if (user === "Marianne") {
-        return colors.red;
-    } else {
-        return colors.black;
+    // Use a simple hash function to consistently assign colors to users
+    const colorOptions = [colors.blue, colors.yellow, colors.red];
+    let hash = 0;
+    for (let i = 0; i < user.length; i++) {
+        hash = ((hash << 5) - hash) + user.charCodeAt(i);
+        hash = hash & hash; // Convert to 32bit integer
     }
+    const index = Math.abs(hash) % colorOptions.length;
+    return colorOptions[index] || colors.black;
 }
 
 
@@ -557,6 +557,8 @@ export class CscComponent implements OnInit {
     registration: Registration = {};
     submittedRegistration: Registration = {};
     repetitions = 1;
+    currentUser: { username: string, group: string } = null;
+    groupUsers: string[] = [];
     submittedRepetitions = 1;
     isEditMode = false;
 
@@ -590,6 +592,8 @@ export class CscComponent implements OnInit {
     assistantState: AssistantState;
 
     ngOnInit(): void {
+        this.fetchCurrentUser();
+        this.fetchGroupUsers();
         this.fetchEvents();
         this.assistantState = "INACTIVE";
     }
@@ -605,6 +609,20 @@ export class CscComponent implements OnInit {
                 events.length === 0);
             this.viewDate = date;
         }
+    }
+
+    fetchCurrentUser(): void {
+        this.http.get("/api/currentUser").subscribe((user: { username: string, group: string }) => {
+            this.currentUser = user;
+            this.logger.info("Current user:", user);
+        });
+    }
+
+    fetchGroupUsers(): void {
+        this.http.get("/api/groupUsers").subscribe((users: string[]) => {
+            this.groupUsers = users;
+            this.logger.info("Group users:", users);
+        });
     }
 
     fetchEvents(): void {
@@ -683,7 +701,7 @@ export class CscComponent implements OnInit {
         this.isEditMode = false;
         this.fromDate = NgbDate.from({year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate()});
         this.toDate = NgbDate.from({year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate()});
-        this.registration.username = this.cookieService.get("username");
+        this.registration.username = this.currentUser ? this.currentUser.username : this.cookieService.get("username");
         this.registration.start = new Date();
         this.registration.start.setMinutes(0);
         this.registration.start.setSeconds(0);
