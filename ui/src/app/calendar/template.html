@@ -159,7 +159,7 @@
                         <small>{{ event.end | date: 'd.M.y H:mm' }}</small>
                     </td>
                     <td>
-                        <small>{{ event.meta.event.username }}</small>
+                        <small>{{ capitalizeUsername(event.meta.event.username) }}</small>
                     </td>
                     <td>
                         <small>{{ event.meta.event.title }}</small>
@@ -188,7 +188,7 @@
                     <div class="col-12">
                         <h6 class="card-title mb-1">
                             <i class="bi bi-person-fill text-primary me-1"></i>
-                            {{ event.meta.event.username }}
+                            {{ capitalizeUsername(event.meta.event.username) }}
                         </h6>
                         <p class="card-text mb-2">
                             <strong>{{ event.meta.event.title }}</strong>
@@ -215,7 +215,7 @@
 <ng-template #eventModalContent let-close="close">
     <div class="modal-body">
         <div>
-            BenutzerIn: {{ eventInfoModalData?.event.meta.event.username }}<br>
+            BenutzerIn: {{ capitalizeUsername(eventInfoModalData?.event.meta.event.username) }}<br>
             Start: {{ eventInfoModalData?.event.start | date: "d.M.y H:mm" }}<br>
             Ende: {{ eventInfoModalData?.event.end | date: "d.M.y H:mm" }}<br>
             Titel: {{ eventInfoModalData?.event.meta.event.title }}<br><br>
@@ -293,7 +293,7 @@
                             *ngFor="let user of groupUsers"
                             [class.active]="registration.username === user"
                             (click)="registration.username = user">
-                        <i class="bi bi-person-fill"></i> {{ user }}
+                        <i class="bi bi-person-fill"></i> {{ capitalizeUsername(user) }}
                     </button>
                 </div>
             </div>

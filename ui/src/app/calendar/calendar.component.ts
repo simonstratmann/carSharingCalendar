@@ -641,6 +641,11 @@ export class CscComponent implements OnInit {
         });
     }
 
+    capitalizeUsername(username: string): string {
+        if (!username) return '';
+        return username.charAt(0).toUpperCase() + username.slice(1).toLowerCase();
+    }
+
     fetchEvents(): void {
         this.logger.info("Loading registrations")
         this.http
@@ -651,7 +656,7 @@ export class CscComponent implements OnInit {
                 this.events = [];
                 events.forEach(event => {
                     this.events.push({
-                        title: event.username + (event.title ? ": " + event.title : ""),
+                        title: this.capitalizeUsername(event.username) + (event.title ? ": " + event.title : ""),
                         start: event.start,
                         actions: this.actions,
                         end: event.end,
@@ -1015,7 +1020,7 @@ export class FormatDayRegistrationPipe implements PipeTransform {
     }
 
     transform(event: CalendarEvent, day: CalendarMonthViewDay): string {
-        let fullDesc = event.meta.event.username;
+        let fullDesc = this.capitalizeUsername(event.meta.event.username);
         let timeDesc = "";
         if (event.start < day.date && event.end > endOfDay(day.date)) {
             timeDesc = "";
@@ -1033,6 +1038,11 @@ export class FormatDayRegistrationPipe implements PipeTransform {
             fullDesc += " (" + event.meta.event.title + ")";
         }
         return fullDesc;
+    }
+
+    capitalizeUsername(username: string): string {
+        if (!username) return '';
+        return username.charAt(0).toUpperCase() + username.slice(1).toLowerCase();
     }
 }
 

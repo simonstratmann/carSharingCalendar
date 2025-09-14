@@ -272,12 +272,13 @@ function CscComponent_div_41_tr_33_Template(rf, ctx) { if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()()()();
 } if (rf & 2) {
     const event_r30 = ctx.$implicit;
+    const ctx_r20 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](2);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](3);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate"](_angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind2"](4, 4, event_r30.start, "d.M.y H:mm"));
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](4);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate"](_angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind2"](8, 7, event_r30.end, "d.M.y H:mm"));
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](4);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate"](event_r30.meta.event.username);
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate"](ctx_r20.capitalizeUsername(event_r30.meta.event.username));
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](3);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate"](event_r30.meta.event.title);
 } }
@@ -307,8 +308,9 @@ function CscComponent_div_41_div_35_Template(rf, ctx) { if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementEnd"]()()()()()();
 } if (rf & 2) {
     const event_r34 = ctx.$implicit;
+    const ctx_r21 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](2);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](6);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" ", event_r34.meta.event.username, " ");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" ", ctx_r21.capitalizeUsername(event_r34.meta.event.username), " ");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](3);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate"](event_r34.meta.event.title);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](3);
@@ -400,7 +402,7 @@ function CscComponent_ng_template_42_Template(rf, ctx) { if (rf & 1) {
 } if (rf & 2) {
     const ctx_r10 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"]();
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" BenutzerIn: ", ctx_r10.eventInfoModalData == null ? null : ctx_r10.eventInfoModalData.event.meta.event.username, "");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" BenutzerIn: ", ctx_r10.capitalizeUsername(ctx_r10.eventInfoModalData == null ? null : ctx_r10.eventInfoModalData.event.meta.event.username), "");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](2);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" Start: ", _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵpipeBind2"](5, 5, ctx_r10.eventInfoModalData == null ? null : ctx_r10.eventInfoModalData.event.start, "d.M.y H:mm"), "");
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](3);
@@ -486,7 +488,7 @@ function CscComponent_ng_template_48_button_13_Template(rf, ctx) { if (rf & 1) {
     const ctx_r59 = _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵnextContext"](2);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵclassProp"]("active", ctx_r59.registration.username === user_r66);
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵadvance"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" ", user_r66, " ");
+    _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵtextInterpolate1"](" ", ctx_r59.capitalizeUsername(user_r66), " ");
 } }
 function CscComponent_ng_template_48_div_34_div_3_Template(rf, ctx) { if (rf & 1) {
     _angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵelementStart"](0, "div");
@@ -789,6 +791,11 @@ class CscComponent {
             this.logger.info("Group users:", users);
         });
     }
+    capitalizeUsername(username) {
+        if (!username)
+            return '';
+        return username.charAt(0).toUpperCase() + username.slice(1).toLowerCase();
+    }
     fetchEvents() {
         this.logger.info("Loading registrations");
         this.http
@@ -799,7 +806,7 @@ class CscComponent {
             this.events = [];
             events.forEach(event => {
                 this.events.push({
-                    title: event.username + (event.title ? ": " + event.title : ""),
+                    title: this.capitalizeUsername(event.username) + (event.title ? ": " + event.title : ""),
                     start: event.start,
                     actions: this.actions,
                     end: event.end,
@@ -1216,7 +1223,7 @@ class FormatDayRegistrationPipe {
         this.datepipe = datepipe;
     }
     transform(event, day) {
-        let fullDesc = event.meta.event.username;
+        let fullDesc = this.capitalizeUsername(event.meta.event.username);
         let timeDesc = "";
         if (event.start < day.date && event.end > (0,date_fns__WEBPACK_IMPORTED_MODULE_15__["default"])(day.date)) {
             timeDesc = "";
@@ -1237,6 +1244,11 @@ class FormatDayRegistrationPipe {
             fullDesc += " (" + event.meta.event.title + ")";
         }
         return fullDesc;
+    }
+    capitalizeUsername(username) {
+        if (!username)
+            return '';
+        return username.charAt(0).toUpperCase() + username.slice(1).toLowerCase();
     }
 }
 FormatDayRegistrationPipe.ɵfac = function FormatDayRegistrationPipe_Factory(t) { return new (t || FormatDayRegistrationPipe)(_angular_core__WEBPACK_IMPORTED_MODULE_4__["ɵɵdirectiveInject"](_angular_common__WEBPACK_IMPORTED_MODULE_7__.DatePipe, 16)); };
