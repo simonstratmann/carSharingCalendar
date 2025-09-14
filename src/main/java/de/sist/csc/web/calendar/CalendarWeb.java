@@ -95,6 +95,31 @@ public class CalendarWeb {
         return groupUsers;
     }
 
+    @PostMapping(value = "/api/registrations/bulk", produces = MediaType.APPLICATION_JSON_VALUE)
+    public Response bulkAddRegistrations(@RequestBody List<Registration> registrations) throws Exception {
+        for (Registration registration : registrations) {
+            // Convert username to lowercase
+            if (registration.getUsername() != null) {
+                registration.setUsername(registration.getUsername().toLowerCase());
+            }
+
+            // Determine user group if not set
+            if (registration.getUserGroup() == null || registration.getUserGroup().isEmpty()) {
+                String userGroup = userGroupConfiguration.getGroupForUser(registration.getUsername());
+                registration.setUserGroup(userGroup);
+            }
+
+            // Clear ID to ensure new records are created
+            registration.setId(null);
+
+            // Add to database
+            calendar.addRegistration(registration);
+        }
+
+        log.info("Bulk inserted {} registrations", registrations.size());
+        return new Response(true, "Successfully inserted " + registrations.size() + " registrations");
+    }
+
     @Data
     @AllArgsConstructor
     public static class CurrentUserResponse {
