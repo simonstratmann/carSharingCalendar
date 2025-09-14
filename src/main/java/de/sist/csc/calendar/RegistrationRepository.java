@@ -13,4 +13,8 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
     List<Registration> findAllByStartAfter(Instant instant);
 
     List<Registration> findAllByStartAfterAndEndBefore(Instant startAfter, Instant endBefore);
+
+    List<Registration> findAllByUserGroupAndStartAfterAndEndBefore(String userGroup, Instant startAfter, Instant endBefore);
+
+    List<Registration> findAllByUserGroup(String userGroup);
 }

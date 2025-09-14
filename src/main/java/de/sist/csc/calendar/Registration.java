@@ -28,10 +28,12 @@ public class Registration {
     private String username;
     private String title;
     private String text;
+    @Column(name = "user_group")
+    private String userGroup;
 
     @JsonIgnore
     public Registration copy() {
-        return new Registration(this.getId(), this.getStart(), this.getEnd(), this.getUsername(), this.getTitle(), this.getText());
+        return new Registration(this.getId(), this.getStart(), this.getEnd(), this.getUsername(), this.getTitle(), this.getText(), this.getUserGroup());
     }
 
     public void shiftWeeks(int weeks) {

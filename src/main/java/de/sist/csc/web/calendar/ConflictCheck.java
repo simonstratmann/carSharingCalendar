@@ -3,6 +3,7 @@ package de.sist.csc.web.calendar;
 import de.sist.csc.calendar.Calendar;
 import de.sist.csc.calendar.CalendarCalculations;
 import de.sist.csc.calendar.Registration;
+import de.sist.csc.calendar.RegistrationRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -20,7 +21,14 @@ public class ConflictCheck {
     @Autowired
     private Calendar calendar;
 
+    @Autowired
+    private RegistrationRepository registrationRepository;
+
     public ConflictCheckResponse checkForConflicting(@RequestBody Registration registration, @RequestParam Integer repetitions) throws Exception {
+        return checkForConflictingInGroup(registration, repetitions, null);
+    }
+
+    public ConflictCheckResponse checkForConflictingInGroup(@RequestBody Registration registration, @RequestParam Integer repetitions, String userGroup) throws Exception {
         if (repetitions == null || repetitions == 1) {
             List<Registration> conflicts = findConflicts(registration);
             log.debug("Found {} conflicts for {}: {}", conflicts.size(), registration, conflicts);
@@ -84,7 +92,13 @@ public class ConflictCheck {
     }
 
     private List<Registration> findConflicts(Registration registration) {
-        return calendar.getRegistrations().stream()
+        List<Registration> registrations;
+        if (registration.getUserGroup() != null) {
+            registrations = registrationRepository.findAllByUserGroup(registration.getUserGroup());
+        } else {
+            registrations = calendar.getRegistrations();
+        }
+        return registrations.stream()
                 .filter(x -> CalendarCalculations.isOverlapping(x, registration))
                 .filter(x -> !x.getId().equals(registration.getId()))
                 .collect(Collectors.toList());

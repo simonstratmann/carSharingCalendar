@@ -29,6 +29,12 @@ public class Calendar {
         return repo.findAllByStartAfterAndEndBefore(startAfter, endBefore);
     }
 
+    public synchronized List<Registration> getRegistrationsStartEndBetweenForGroup(String userGroup, Integer daysOffsetStartAfter, Integer daysOffsetEndBefore) {
+        final Instant startAfter = Instant.now().minus(daysOffsetStartAfter == null ? AGE_OFFSET : daysOffsetStartAfter, ChronoUnit.DAYS);
+        final Instant endBefore = Instant.now().plus(daysOffsetEndBefore == null ? AGE_OFFSET : daysOffsetEndBefore, ChronoUnit.DAYS);
+        return repo.findAllByUserGroupAndStartAfterAndEndBefore(userGroup, startAfter, endBefore);
+    }
+
     public synchronized void addRegistration(Registration registration) {
         final Registration addedRegistration = repo.save(registration);
         log.info("Added registration {} ", addedRegistration);

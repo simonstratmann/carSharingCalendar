@@ -2,17 +2,14 @@ package de.sist.csc.web.calendar;
 
 import de.sist.csc.calendar.Calendar;
 import de.sist.csc.calendar.Registration;
+import de.sist.csc.config.UserGroupConfiguration;
 import de.sist.csc.web.base.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -27,19 +24,28 @@ public class CalendarWeb {
     @Autowired
     private ConflictCheck conflictCheck;
 
+    @Autowired
+    private UserGroupConfiguration userGroupConfiguration;
+
 
     @GetMapping(value = "/api/registrations", produces = MediaType.APPLICATION_JSON_VALUE)
     public List<Registration> getRegistrationsDays(@RequestParam(required = false) Integer daysOffsetStartAfter, @RequestParam(required = false) Integer daysOffsetEndBefore) throws Exception {
-        return calendar.getRegistrationsStartEndBetween(daysOffsetStartAfter, daysOffsetEndBefore);
+        String userGroup = getCurrentUserGroup();
+        return calendar.getRegistrationsStartEndBetweenForGroup(userGroup, daysOffsetStartAfter, daysOffsetEndBefore);
     }
 
 
     @PostMapping(value = "/api/registrations", produces = MediaType.APPLICATION_JSON_VALUE)
     public Response addOrUpdateRegistration(@RequestBody Registration registration) throws Exception {
+        String userGroup = getCurrentUserGroup();
+        String username = getCurrentUsername();
+        registration.setUserGroup(userGroup);
+        registration.setUsername(username);
+
         if (registration.getId() == null) {
             calendar.addRegistration(registration);
         } else {
-            final ConflictCheckResponse conflictCheckResponse = conflictCheck.checkForConflicting(registration, 10);
+            final ConflictCheckResponse conflictCheckResponse = conflictCheck.checkForConflictingInGroup(registration, 10, userGroup);
             if (conflictCheckResponse.getBlockingRegistrations().isEmpty()) {
                 calendar.changeRegistration(registration);
                 return new Response(true, null);
@@ -58,8 +64,19 @@ public class CalendarWeb {
 
     @PostMapping(value = "/api/registrations/conflictCheck", produces = MediaType.APPLICATION_JSON_VALUE)
     public ConflictCheckResponse checkForConflicting(@RequestBody Registration registration, @RequestParam Integer repetitions) throws Exception {
-        return conflictCheck.checkForConflicting(registration, repetitions);
+        String userGroup = getCurrentUserGroup();
+        return conflictCheck.checkForConflictingInGroup(registration, repetitions, userGroup);
     }
 
+    private String getCurrentUserGroup() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username = auth.getName();
+        return userGroupConfiguration.getGroupForUser(username);
+    }
+
+    private String getCurrentUsername() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        return auth.getName();
+    }
 
 }

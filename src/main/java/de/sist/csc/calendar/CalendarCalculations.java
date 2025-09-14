@@ -24,7 +24,7 @@ public class CalendarCalculations {
     }
 
     public static Registration tryShiftRegistration(Registration registration, List<Registration> conflicts) {
-        final Registration shifted = new Registration(registration.getId(), registration.getStart(), registration.getEnd(), registration.getUsername(), registration.getTitle(), registration.getText());
+        final Registration shifted = new Registration(registration.getId(), registration.getStart(), registration.getEnd(), registration.getUsername(), registration.getTitle(), registration.getText(), registration.getUserGroup());
         conflicts = new ArrayList<>(conflicts);
         conflicts.sort(Comparator.comparing(Registration::getStart));
         final Registration earlier = conflicts.get(0);
