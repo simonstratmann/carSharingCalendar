@@ -16,7 +16,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
-import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,7 +42,17 @@ public class Assistant {
     public Registration processAudioCommand(byte[] wav) {
         final String transcribed = transcribe(wav);
         String json = convert(transcribed);
-        return objectMapper.readValue(json, Registration.class);
+        Registration registration = objectMapper.readValue(json, Registration.class);
+
+        // Convert UTC timestamps from OpenAI to local timezone
+        if (registration.getStart() != null) {
+            registration.setStart(registration.getStart().atZone(ZoneId.of("UTC")).withZoneSameInstant(ZoneId.systemDefault()).toInstant());
+        }
+        if (registration.getEnd() != null) {
+            registration.setEnd(registration.getEnd().atZone(ZoneId.of("UTC")).withZoneSameInstant(ZoneId.systemDefault()).toInstant());
+        }
+
+        return registration;
     }
 
     private String transcribe(byte[] wav) {
@@ -70,7 +82,8 @@ public class Assistant {
     private String convert(String command) {
         final OpenAiChatCompletionRequest request = new OpenAiChatCompletionRequest();
         request.model = "gpt-4o";
-        request.messages.add(new OpenAiChatCompletionRequest.Message("system", "You are a helpful assistant designed to output JSON. Your task is to return a JSON in the format: {\"start\": \"...\", \"end\": \"...\", \"title\": \"...\", \"text\": \"...\"}. Your input is a german command for a reservation for a car the user shares with their neighbors, with a beginning and an end, a title and an optional text. Beginning and end are always full timestamps in ISO format: 2024-06-11T18:46:30Z. If the title is too long shorten it to three words. The current datetime in ISO-8601 is " + LocalDateTime.now()));
+        String currentDateTime = ZonedDateTime.now().format(DateTimeFormatter.ISO_OFFSET_DATE_TIME);
+        request.messages.add(new OpenAiChatCompletionRequest.Message("system", "You are a helpful assistant designed to output JSON. Your task is to return a JSON in the format: {\"start\": \"...\", \"end\": \"...\", \"title\": \"...\", \"text\": \"...\"}. Your input is a german command for a reservation for a car the user shares with their neighbors, with a beginning and an end, a title and an optional text. Beginning and end are always full timestamps in ISO format but in UTC timezone: 2024-06-11T18:46:30Z. If the title is too long shorten it to three words. The current datetime in the user's local timezone is " + currentDateTime + " but please return all timestamps in UTC format with Z suffix."));
         request.messages.add(new OpenAiChatCompletionRequest.Message("user", command));
         request.responseFormat.type = "json_object";
 
