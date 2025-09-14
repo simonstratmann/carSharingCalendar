@@ -137,6 +137,7 @@ export class CscComponent implements OnInit {
     submittedRegistration: Registration = {};
     repetitions = 1;
     submittedRepetitions = 1;
+    isEditMode = false;
 
     actions: CalendarEventAction[] = [
         {
@@ -258,6 +259,7 @@ export class CscComponent implements OnInit {
         this.repetitions = 1;
         this.submittedRepetitions = 1;
         this.conflictCheckResponseShown = false;
+        this.isEditMode = false;
         this.fromDate = NgbDate.from({year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate()});
         this.toDate = NgbDate.from({year: new Date().getFullYear(), month: new Date().getMonth() + 1, day: new Date().getDate()});
         this.registration.username = this.cookieService.get("username");
@@ -273,6 +275,41 @@ export class CscComponent implements OnInit {
         this.timeFrom.minute = this.registration.start.getMinutes();
         this.timeTo.hour = this.registration.end.getHours();
         this.timeTo.minute = this.registration.end.getMinutes();
+        this.newReservationModal = this.modalService.open(this.modalContent, {size: "lg"});
+    }
+
+    openEditRegistrationDialog(registration: Registration): void {
+        this.registration = {...registration};
+        this.submittedRegistration = {};
+        this.conflicCheckResponse = {
+            shiftedRegistrations: [],
+            blockedRegistrations: [],
+            unchangedRegistrations: [],
+            blockingRegistrations: [],
+            shiftCausingRegistrations: []
+        };
+        this.repetitions = 1;
+        this.submittedRepetitions = 1;
+        this.conflictCheckResponseShown = false;
+        this.isEditMode = true;
+
+        const startDate = new Date(this.registration.start);
+        const endDate = new Date(this.registration.end);
+
+        this.fromDate = NgbDate.from({
+            year: startDate.getFullYear(),
+            month: startDate.getMonth() + 1,
+            day: startDate.getDate()
+        });
+        this.toDate = NgbDate.from({
+            year: endDate.getFullYear(),
+            month: endDate.getMonth() + 1,
+            day: endDate.getDate()
+        });
+        this.timeFrom.hour = startDate.getHours();
+        this.timeFrom.minute = startDate.getMinutes();
+        this.timeTo.hour = endDate.getHours();
+        this.timeTo.minute = endDate.getMinutes();
         this.newReservationModal = this.modalService.open(this.modalContent, {size: "lg"});
     }
 
@@ -306,33 +343,95 @@ export class CscComponent implements OnInit {
         })
     }
 
+    updateRegistration(registration: Registration): void {
+        this.logger.info("Updating registration: ", registration);
+        this.cookieService.set("username", registration.username, 300);
+        this.http.post("/api/registrations", registration).subscribe(response => {
+            this.logger.info(response);
+            this.toastService.show("Reservierung aktualisiert", {classname: "bg-success text-light"});
+            this.newReservationModal.close();
+            this.fetchEvents();
+        }, response => {
+            this.toastService.show(response, {classname: "bg-danger text-light"});
+        })
+    }
+
+    private updateRegistrationsAndCloseDialog(registrationsToUpdate: Registration[]): void {
+        registrationsToUpdate.forEach((registration: Registration) => {
+            this.updateRegistration(registration);
+        });
+    }
+
+    private updateFormFieldsFromRegistration(): void {
+        const startDate = new Date(this.registration.start);
+        const endDate = new Date(this.registration.end);
+
+        this.fromDate = NgbDate.from({
+            year: startDate.getFullYear(),
+            month: startDate.getMonth() + 1,
+            day: startDate.getDate()
+        });
+        this.toDate = NgbDate.from({
+            year: endDate.getFullYear(),
+            month: endDate.getMonth() + 1,
+            day: endDate.getDate()
+        });
+        this.timeFrom.hour = startDate.getHours();
+        this.timeFrom.minute = startDate.getMinutes();
+        this.timeTo.hour = endDate.getHours();
+        this.timeTo.minute = endDate.getMinutes();
+        this.date = this.fromDate;
+    }
+
 
     submit(): void {
         console.log("submit " + this.repetitions);
-        if (this.submittedRegistration === this.registration && this.submittedRepetitions === this.repetitions && this.conflicCheckResponse.shiftedRegistrations.length > 0 || this.conflicCheckResponse.unchangedRegistrations.length > 0) {
-            let registrationsToAdd = this.conflicCheckResponse.shiftedRegistrations.concat(this.conflicCheckResponse.unchangedRegistrations);
-            this.logger.info("Conflict check was already executed with shifted or unchanged registrations. Adding ", registrationsToAdd.length);
-            this.addRegistrationsAndCloseDialog(registrationsToAdd);
-            return;
+
+        // Handle both edit and create modes with conflict checking
+        if (this.isEditMode) {
+            // For edit mode, check if conflict check was already executed
+            if (this.submittedRegistration === this.registration && (this.conflicCheckResponse.shiftedRegistrations.length > 0 || this.conflicCheckResponse.unchangedRegistrations.length > 0)) {
+                let registrationsToUpdate = this.conflicCheckResponse.shiftedRegistrations.concat(this.conflicCheckResponse.unchangedRegistrations);
+                this.logger.info("Conflict check was already executed for edit. Updating ", registrationsToUpdate.length, " registrations");
+                this.updateRegistrationsAndCloseDialog(registrationsToUpdate);
+                return;
+            }
+        } else {
+            // For create mode, check if conflict check was already executed
+            if (this.submittedRegistration === this.registration && this.submittedRepetitions === this.repetitions && (this.conflicCheckResponse.shiftedRegistrations.length > 0 || this.conflicCheckResponse.unchangedRegistrations.length > 0)) {
+                let registrationsToAdd = this.conflicCheckResponse.shiftedRegistrations.concat(this.conflicCheckResponse.unchangedRegistrations);
+                this.logger.info("Conflict check was already executed with shifted or unchanged registrations. Adding ", registrationsToAdd.length);
+                this.addRegistrationsAndCloseDialog(registrationsToAdd);
+                return;
+            }
         }
-        this.submittedRepetitions = this.repetitions;
+
+        // Perform conflict check for both edit and create modes
+        this.submittedRepetitions = this.isEditMode ? 1 : this.repetitions;
         this.submittedRegistration = this.registration;
         this.onTimeChange();
         this.logger.info("Checking for conflicts with entry ", this.registration);
-        this.http.post("/api/registrations/conflictCheck", this.registration, {params: new HttpParams().set("repetitions", this.repetitions)})
+        this.http.post("/api/registrations/conflictCheck", this.registration, {params: new HttpParams().set("repetitions", this.isEditMode ? 1 : this.repetitions)})
             .subscribe((response: ConflictCheckResponse) => {
                 this.logger.info("Conflict check response: ", response);
                 this.conflicCheckResponse = response;
                 if (response.shiftedRegistrations.length === 0 && response.blockedRegistrations.length === 0) {
                     this.logger.info("No shifted or blocked registrations")
-                    this.logger.info("Adding ", response.unchangedRegistrations.length, " registrations after conflict check");
-                    this.addRegistrationsAndCloseDialog(response.unchangedRegistrations);
+                    if (this.isEditMode) {
+                        this.logger.info("Updating registration after conflict check");
+                        this.updateRegistrationsAndCloseDialog(response.unchangedRegistrations);
+                    } else {
+                        this.logger.info("Adding ", response.unchangedRegistrations.length, " registrations after conflict check");
+                        this.addRegistrationsAndCloseDialog(response.unchangedRegistrations);
+                    }
                 } else {
-                    this.logger.info("Registrations shifted or blocked - not closing new registration modal as this is the first time the user submitted the request");
+                    this.logger.info("Registrations shifted or blocked - not closing modal as this is the first time the user submitted the request");
                     this.conflictCheckResponseShown = true;
-                    if (response.shiftedRegistrations.length === 1 && this.repetitions === 1) {
+                    if (response.shiftedRegistrations.length === 1 && (this.isEditMode || this.repetitions === 1)) {
                         this.logger.info("Simple registration without repetitions shifted - updating the shown data")
                         this.registration = response.shiftedRegistrations[0];
+                        // Update form fields to reflect the shifted times
+                        this.updateFormFieldsFromRegistration();
                     }
                 }
             }, response => {
@@ -395,7 +494,7 @@ export class CscComponent implements OnInit {
     }
 
 
-    onVoiceCommand(audioBlob: Blob) {
+    onVoiceCommand(audioBlob: Blob): any {
         console.log("Recording finished");
         const formData = new FormData();
         formData.append("audio", audioBlob, "recording.wav");

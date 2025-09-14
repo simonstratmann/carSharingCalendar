@@ -130,7 +130,8 @@
                 <th style="width: 15%">Beginn</th>
                 <th style="width: 15%">Ende</th>
                 <th style="width: 15%">FahrerIn</th>
-                <th style="width: 60%">Titel</th>
+                <th style="width: 45%">Titel</th>
+                <th style="width: 15%">Bearbeiten</th>
                 <th style="width: 15%">Löschen</th>
             </tr>
             </thead>
@@ -185,6 +186,11 @@
                     />
                 </td>
                 <td>
+                    <button class="btn btn-primary" (click)="openEditRegistrationDialog(event.meta.event)">
+                        <i class="bi bi-pencil" style="margin: 0"></i>
+                    </button>
+                </td>
+                <td>
                     <button class="btn btn-danger" (click)="deleteRegistration(event.meta.event.id)">
                         <i class="bi bi-trash" style="margin: 0"></i>
                     </button>
@@ -206,6 +212,10 @@
         </div>
     </div>
     <div class="modal-footer">
+        <button type="button" class="btn btn-primary"
+                (click)="close(); openEditRegistrationDialog(eventInfoModalData?.event.meta.event)">
+            Bearbeiten
+        </button>
         <button type="button" class="btn btn-danger" (click)="deleteRegistration(eventInfoModalData?.event.meta.event.id)">
             Löschen
         </button>
@@ -248,6 +258,12 @@
 </ng-template>
 
 <ng-template #newRegistrationModalContent let-close="close">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ isEditMode ? 'Reservierung bearbeiten' : 'Neue Reservierung' }}</h4>
+        <button type="button" class="close" aria-label="Close" (click)="close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
     <div class="modal-body">
         <div>
             <app-mp3-recorder (recordingFinished)="onVoiceCommand($event)" [assistantState]="assistantState"></app-mp3-recorder>
@@ -291,7 +307,7 @@
                                     <ngb-timepicker [(ngModel)]="timeTo" [minuteStep]="15" name="time2" (ngModelChange)="onTimeChange()"></ngb-timepicker>
                                 </div>
                             </div>
-                            <div class="row" style="margin-top: 20px">
+                            <div class="row" style="margin-top: 20px" *ngIf="!isEditMode">
                                 <div class="col">
                                     Wiederhole für die nächsten Wochen: <input type="number" name="repetitions" min="1" [(ngModel)]="repetitions"
                                                                                style="width: 40px"/>
@@ -367,7 +383,7 @@
     <div class="modal-footer">
         <button type="button" class="btn btn-outline-secondary" (click)="close()">Abbrechen</button>
         <button type="button" class="btn btn-outline-primary" (click)="submit()">
-            OK
+            {{ isEditMode ? 'Aktualisieren' : 'OK' }}
         </button>
     </div>
 </ng-template>
