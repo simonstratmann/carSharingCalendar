@@ -41,9 +41,7 @@ public class CalendarWeb {
     @PostMapping(value = "/api/registrations", produces = MediaType.APPLICATION_JSON_VALUE)
     public Response addOrUpdateRegistration(@RequestBody Registration registration) throws Exception {
         String userGroup = getCurrentUserGroup();
-        String username = getCurrentUsername();
         registration.setUserGroup(userGroup);
-        registration.setUsername(username);
 
         if (registration.getId() == null) {
             calendar.addRegistration(registration);

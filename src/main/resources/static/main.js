@@ -701,6 +701,10 @@ const colors = {
     },
 };
 function userToColor(user) {
+    if (!user) {
+        console.warn("Unknown user encountered while assigning a color", user);
+        return colors.black;
+    }
     // Use a simple hash function to consistently assign colors to users
     const colorOptions = [colors.blue, colors.yellow, colors.red];
     let hash = 0;
@@ -805,6 +809,10 @@ class CscComponent {
             this.logger.info("Received ", events.length, " registration entries");
             this.events = [];
             events.forEach(event => {
+                if (!event.username) {
+                    console.warn("Skipping registration with unknown user", event);
+                    return;
+                }
                 this.events.push({
                     title: this.capitalizeUsername(event.username) + (event.title ? ": " + event.title : ""),
                     start: event.start,
@@ -1257,12 +1265,20 @@ class DayColorPipe {
     constructor() {
     }
     transform(day) {
+        var _a, _b, _c;
         let bgColor;
         if (day.events.length !== 1) {
             bgColor = "#ffffff";
         }
         else if (day.events[0].start < day.date && day.events[0].end > (0,date_fns__WEBPACK_IMPORTED_MODULE_15__["default"])(day.date)) {
-            bgColor = userToColor(day.events[0].meta.event.user).primary;
+            const username = (_b = (_a = day.events[0].meta) === null || _a === void 0 ? void 0 : _a.event) === null || _b === void 0 ? void 0 : _b.username;
+            if (!username) {
+                console.warn("Skipping day color for event with unknown user", (_c = day.events[0].meta) === null || _c === void 0 ? void 0 : _c.event);
+                bgColor = "#ffffff";
+            }
+            else {
+                bgColor = userToColor(username).primary;
+            }
         }
         else {
             bgColor = "#ffffff";

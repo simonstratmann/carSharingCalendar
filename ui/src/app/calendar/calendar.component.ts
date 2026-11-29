@@ -49,6 +49,10 @@ interface Style {
 
 
 function userToColor(user: string): { primary: string, secondary: string } {
+    if (!user) {
+        console.warn("Unknown user encountered while assigning a color", user);
+        return colors.black;
+    }
     // Use a simple hash function to consistently assign colors to users
     const colorOptions = [colors.blue, colors.yellow, colors.red];
     let hash = 0;
@@ -655,6 +659,11 @@ export class CscComponent implements OnInit {
                 this.logger.info("Received ", events.length, " registration entries")
                 this.events = [];
                 events.forEach(event => {
+                    if (!event.username) {
+                        console.warn("Skipping registration with unknown user", event);
+                        return;
+                    }
+
                     this.events.push({
                         title: this.capitalizeUsername(event.username) + (event.title ? ": " + event.title : ""),
                         start: event.start,
@@ -1057,7 +1066,13 @@ export class DayColorPipe implements PipeTransform {
         if (day.events.length !== 1) {
             bgColor = "#ffffff";
         } else if (day.events[0].start < day.date && day.events[0].end > endOfDay(day.date)) {
-            bgColor = userToColor(day.events[0].meta.event.user).primary;
+            const username = day.events[0].meta?.event?.username;
+            if (!username) {
+                console.warn("Skipping day color for event with unknown user", day.events[0].meta?.event);
+                bgColor = "#ffffff";
+            } else {
+                bgColor = userToColor(username).primary;
+            }
         } else {
             bgColor = "#ffffff";
         }
