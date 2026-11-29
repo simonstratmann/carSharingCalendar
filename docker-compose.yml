@@ -1,0 +1,14 @@
+services:
+  csc:
+    image: ghcr.io/simonstratmann/carsharingcalendar:latest
+    container_name: csc
+    restart: unless-stopped
+    ports:
+      - "9001:9001"
+    environment:
+      TZ: Europe/Berlin
+      # Secrets can also be passed as env vars instead of data/config/application.properties:
+      # OPENAI_APIKEY: ${OPENAI_APIKEY}
+    volumes:
+      # Holds calendar.mv.db, backup/, csc.log and config/application.properties
+      - ./data:/data

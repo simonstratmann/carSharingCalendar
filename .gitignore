@@ -33,3 +33,8 @@ cache/
 
 openaiRequests/http-client.private.env.json
 config/
+# Local runtime state and secrets
+/data/
+/calendar.*.db
+.claude/settings.local.json
+.env
