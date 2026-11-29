@@ -21,7 +21,7 @@ jobs:
           java-version: '17'
           cache: maven
 
-      # Tests are skipped: CalendarWebTest needs a security context (see README)
+      # Tests are skipped: CalendarWebTest fails without a logged-in user in the security context
       - name: Build and push image with Jib
         run: >
           ./mvnw -B package jib:build -DskipTests
