@@ -29,6 +29,10 @@ public class ConflictCheck {
     }
 
     public ConflictCheckResponse checkForConflictingInGroup(@RequestBody Registration registration, @RequestParam Integer repetitions, String userGroup) throws Exception {
+        if (userGroup != null) {
+            // Only registrations of the current user's group can conflict
+            registration.setUserGroup(userGroup);
+        }
         if (repetitions == null || repetitions == 1) {
             List<Registration> conflicts = findConflicts(registration);
             log.debug("Found {} conflicts for {}: {}", conflicts.size(), registration, conflicts);
