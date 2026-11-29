@@ -26,3 +26,4 @@ jobs:
           ./mvnw -B package jib:build
           -Djib.to.auth.username=${{ github.actor }}
           -Djib.to.auth.password=${{ secrets.GITHUB_TOKEN }}
+          -Djib.container.labels=org.opencontainers.image.revision=${{ github.sha }}
